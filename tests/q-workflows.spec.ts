@@ -4,7 +4,7 @@ const open = (page: Page, path = '') =>
   page.goto(demo ? './?view=q' + (path ? '&' + path : '') : './q' + (path ? '?' + path : ''));
 const button = (p: Page, name: string) => p.getByRole('button', { name, exact: true });
 const member = (page: Page, name: string) => page.getByLabel('Working as').selectOption(name);
-test('Q connects project discussion, source files, output history, majority vote and searchable decisions', async ({
+test('Project Mgt connects project discussion, source files, output history, majority vote and searchable decisions', async ({
   page,
 }) => {
   await open(page, 'project=availability&item=stock');

@@ -1,7 +1,7 @@
 {
   "name": "agentic-bi",
-  "version": "0.2.0",
-  "description": "Agentic BI Framework for analytical tools, replenishment plans, O2O work orders and cross-functional Q projects.",
+  "version": "0.2.1",
+  "description": "Agentic BI Framework for analytical tools, replenishment plans, O2O work orders and cross-functional decisions in Project Mgt.",
   "license": "Apache-2.0",
   "private": true,
   "repository": "github:ericwu021/agentic-bi",

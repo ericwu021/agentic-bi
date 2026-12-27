@@ -179,7 +179,7 @@ test('work orders apply capacity, reasons, field checks, forecast scoring, repor
       s.orders.filter((x) => x.brand === 'Packs' && x.zone === zone && x.status === 'proposed').length <= 3,
     );
 });
-test('Q preserves pinned posts and history, locks the exact voter list, and settles a majority', () => {
+test('Project Mgt preserves pinned posts and history, locks the exact voter list, and settles a majority', () => {
   const s = seedQ(true, ctx),
     p = s.projects[0],
     node = p.nodes.find((n) => n.id === 'stock')!;
@@ -214,7 +214,7 @@ test('Q preserves pinned posts and history, locks the exact voter list, and sett
   assert.ok(knowledge(s, 'holdout').some((r) => r.source === 'Decision'));
   assert.ok(knowledge(s, 'Thursday').some((r) => r.source.startsWith('Attachment')));
 });
-test('Q starts eligible votes after a due date and unlocks a missed majority after two workdays', () => {
+test('Project Mgt starts eligible votes after a due date and unlocks a missed majority after two workdays', () => {
   assert.deepEqual(voteWindow('2026-07-03'), { from: '2026-07-03', to: '2026-07-06' });
   assert.equal(autoVoteWindow('2026-07-03', '2026-07-04'), null);
   const s = seedQ(true, ctx);
@@ -345,7 +345,7 @@ test('team queues refill once, preserve discussions, stop when exhausted and use
   assert.ok(visible().includes(keep));
   assert.equal(visible().length, 3);
 });
-test('Q moves an item with evidence and records a project lead decision without fabricating votes', () => {
+test('Project Mgt moves an item with evidence and records a project lead decision without fabricating votes', () => {
   const s = seedQ(true, ctx),
     p = s.projects[0],
     n = p.nodes.find((x) => x.id === 'handoff')!;

@@ -1,5 +1,5 @@
 import { ClipboardList, LineChart, NotebookPen, Workflow } from 'lucide-react';
-import type { Workspace } from '@/lib/catalog';
+import { pageName, type Workspace } from '@/lib/catalog';
 import { preview } from './edition';
 
 const link = (view: string, tab: string, extra = '') =>
@@ -26,7 +26,8 @@ export function WorkflowLinks({ info }: { info: Workspace }) {
         </>
       )}
       <a href={link('q', 'projects')}>
-        <Workflow size={15} />Q projects
+        <Workflow size={15} />
+        {pageName('q')}
       </a>
     </nav>
   );

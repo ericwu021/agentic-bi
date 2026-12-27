@@ -19,9 +19,9 @@ flowchart LR
   Sample --> Facts
   Facts --> Reports["Operational reports"]
   Reports --> Actions["Plan or order decision"]
-  Notes --> Q["Q discussion, version and decision"]
+  Notes --> Projects["Project Mgt · Discussion, versions and decisions"]
   Actions --> Commands["Validate scope, data version and revision"]
-  Q --> Commands
+  Projects --> Commands
   Commands --> State["Browser storage or SQLite"]
 ```
 
@@ -53,7 +53,7 @@ A user can make a decision in a workspace without granting an analytical tool wr
 
 1. [The server](../src/app/api/operations/route.ts) checks the report policy and selects the workspace. [Supplemental adapters](../src/lib/operations/adapters.ts) validate the roster, attribution and stock records needed for that view. The [browser entry point](../demo/operations.ts) uses only the built-in sample.
 2. [Execution plans](../src/lib/operations/field.ts) freeze the representative, filters and baseline at entry. [O2O](../src/lib/operations/o2o.ts) reconciles investment with sales. [Work orders](../src/lib/operations/orders.ts) keep each brand's campaign and supply queues separate.
-3. [Q](../src/lib/operations/q.ts) connects a project, its stages and work items to discussions and output versions. A vote binds to one version and a fixed voter list. A project lead can record a separate decision with a rationale. Knowledge search indexes the workspace records and preserves links to the source.
+3. [Project Mgt](../src/lib/operations/q.ts) connects a project, its stages and work items to discussions and output versions. A vote binds to one version and a fixed voter list. A project lead can record a separate decision with a rationale. Knowledge search indexes the workspace records and preserves links to the source.
 4. [The command engine](../src/lib/operations/engine.ts) validates each action and checks its data version and prior revision. A stale write returns a conflict. [SQLite](../src/lib/operations/repository.ts) serializes updates in a transaction. The browser uses the Web Locks API where available and stores the latest state on the site origin.
 5. Opening a workspace evaluates due votes, new batches of work orders and progress checks. There is no unattended worker. Member switching simulates roles within one workspace. See the [interaction guide](workflows.md) for the user-visible behavior.
 

@@ -53,7 +53,7 @@ The built-in O2O dashboard covers January through June. It extends the shared 56
 
 The **AI review** tab uses the selected filters. **Review in work orders** takes a keyword to the decision board, where the latest 30 days determine the proposed action. Forecasts, confidence values and recommendations are illustrative rules. Work orders change local records only.
 
-## Q projects and knowledge
+## Project Mgt
 
 [Open Store readiness](https://ericwu021.github.io/agentic-bi/?view=q&project=availability&item=stock) · [Search knowledge](https://ericwu021.github.io/agentic-bi/?view=q&tab=knowledge)
 
@@ -63,7 +63,7 @@ The **AI review** tab uses the selected filters. **Review in work orders** takes
 - **Make the decision.** A project lead can approve a work item with a reason and cite a team message. Alternatively, start a vote on a specific output version. An open vote locks the output and voter list. The lead and assigned members each have a vote. A majority requires more than half of the entire list.
 - **Recover the source.** Search `Thursday` in **Knowledge**. Filter for attachments, discussions, decisions or current outputs. Include earlier versions to see how the proposal evolved. **Open source** returns to the corresponding work item. Export a result with its citation.
 
-[![Q knowledge search with a discussion attachment and its project, author, date and source](assets/knowledge.png)](https://ericwu021.github.io/agentic-bi/?view=q&tab=knowledge)
+[![Project Mgt knowledge search with a discussion attachment and its project, author, date and source](assets/knowledge.png)](https://ericwu021.github.io/agentic-bi/?view=q&tab=knowledge)
 
 Votes apply to active work items and branches. They require an output and at least one eligible voter. Eligible overdue items can open a vote when the workspace is read. The window covers two weekdays in UTC+8, with no holiday calendar. A majority can pass early after everyone has voted. At the deadline a missed majority returns the item to discussion. A passed vote preserves the approved version. A stage progresses when its active work items pass.
 

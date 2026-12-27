@@ -16,9 +16,9 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
-import { reports, type ReportId, type Page, type Workspace as Info } from '@/lib/catalog';
+import { pageName, workspacePages, type Page, type Workspace as Info } from '@/lib/catalog';
 
-const icons: Record<ReportId, LucideIcon> = {
+const icons: Record<Page, LucideIcon> = {
   business: ChartPie,
   delivery: Truck,
   stores: Store,
@@ -26,13 +26,11 @@ const icons: Record<ReportId, LucideIcon> = {
   omni: Activity,
   replenish: PackageCheck,
   social: MessagesSquare,
+  q: Workflow,
+  notebook: BookOpen,
+  mcp: Plug,
+  access: ShieldCheck,
 };
-const resources = [
-  ['q', 'Q', Workflow],
-  ['notebook', 'Notebook', BookOpen],
-  ['mcp', 'MCP tools', Plug],
-  ['access', 'Data & access', ShieldCheck],
-] as const;
 export function Mark() {
   return (
     <svg aria-hidden="true" width="30" height="30" viewBox="0 0 40 40" fill="none">
@@ -57,7 +55,8 @@ export function Sidebar({
   close: () => void;
   go: (p: Page) => void;
 }) {
-  function link(key: Page, name: string, Icon: LucideIcon) {
+  function link(key: Page) {
+    const Icon = icons[key];
     return (
       <a
         key={key}
@@ -69,27 +68,8 @@ export function Sidebar({
           go(key);
         }}
       >
-        {key === 'q' ? (
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <defs>
-              <linearGradient id="q-icon" x1="0" y1="1" x2="1" y2="0">
-                <stop stopColor="#06614d" />
-                <stop offset="1" stopColor="#17ae82" />
-              </linearGradient>
-            </defs>
-            <rect width="24" height="24" rx="7" fill="url(#q-icon)" />
-            <path
-              d="M16.4 5.8v13.4m-.25-9.1a4.8 4.8 0 1 0-9.6 0 4.8 4.8 0 0 0 9.6 0Z"
-              stroke="#fff"
-              strokeWidth="2.3"
-              strokeLinecap="round"
-            />
-          </svg>
-        ) : (
-          <Icon size={18} />
-        )}
-        {name}
-        {key === 'q' && <span className="nav-subtitle">Projects</span>}
+        <Icon aria-hidden="true" size={18} />
+        {pageName(key)}
       </a>
     );
   }
@@ -106,11 +86,11 @@ export function Sidebar({
         </div>
         <nav aria-label="Reports">
           <div className="kicker">Reports</div>
-          {info.reports.map((r) => link(r, reports[r].name, icons[r]))}
+          {info.reports.map(link)}
         </nav>
         <nav aria-label="Workspace">
           <div className="kicker">Workspace</div>
-          {resources.map(([key, name, Icon]) => link(key, name, Icon))}
+          {workspacePages.map(link)}
         </nav>
         <div className="nav-end">
           <a href="https://github.com/ericwu021/agentic-bi" target="_blank" rel="noopener noreferrer">

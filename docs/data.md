@@ -22,7 +22,7 @@ BI_CAMPAIGN_FILE=examples/investment.csv
 BI_INVENTORY_FILE=examples/stock.csv
 ```
 
-Open [Replenishment](http://127.0.0.1:3000/replenish) and select **Riley West** to create a plan for West Point. In [O2O](http://127.0.0.1:3000/delivery?tab=keywords), search for **lightweight pack**. There are two search terms. They account for the entire $112 in investment. The stock file reports zero Daypacks at West Point on the final day. The [decision board](http://127.0.0.1:3000/delivery?tab=orders) includes a supply proposal for that store. [Q](http://127.0.0.1:3000/q) starts with a blank project list for a new dataset.
+Open [Replenishment](http://127.0.0.1:3000/replenish) and select **Riley West** to create a plan for West Point. In [O2O](http://127.0.0.1:3000/delivery?tab=keywords), search for **lightweight pack**. There are two search terms. They account for the entire $112 in investment. The stock file reports zero Daypacks at West Point on the final day. The [decision board](http://127.0.0.1:3000/delivery?tab=orders) includes a supply proposal for that store. [Project Mgt](http://127.0.0.1:3000/q) starts with a blank project list for a new dataset.
 
 | Input | Required columns and matching rule |
 | --- | --- |

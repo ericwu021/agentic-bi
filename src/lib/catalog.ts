@@ -174,6 +174,16 @@ export const labels: Record<Dimension, string> = {
   channel: 'Channel',
 };
 export const isReport = (s: string): s is ReportId => (reportIds as readonly string[]).includes(s);
+const workspaceNames: Record<(typeof workspacePages)[number], string> = {
+  q: 'Project Mgt',
+  notebook: 'Notebook',
+  mcp: 'MCP tools',
+  access: 'Data & access',
+};
+export const pageName = (page: Page) => (isReport(page) ? reports[page].name : workspaceNames[page]);
+
+export const pageTitle = (page: Page) => pageName(page) + ' · Agentic BI';
+
 export function reportIdFromPath(pathname: string | undefined): Page | null {
   const path = (pathname ?? '').split('/').filter(Boolean);
   if (path.length !== 1) return null;

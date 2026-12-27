@@ -417,7 +417,7 @@ export default function Replenishment({ tab, onTab }: { tab: string; onTab: Chan
               </div>
             </header>
             <div className="panel-pad stack" style={{ paddingTop: 0 }}>
-              <div className="op-filters">
+              <div className="op-filters store-filters">
                 <Filter
                   name="Representative"
                   value={f.rep}

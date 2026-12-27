@@ -27,12 +27,26 @@ test('first visit links to entry, trends, orders and a project without a setup s
   for (const [name, target] of [
     ['Keyword trends', '.keyword-table'],
     ['Smart work orders', '.order-board'],
-    ['Q projects', '.q-map'],
+    ['Project Mgt', '.q-map'],
   ]) {
     await page.goto('./');
     await nav.getByText(name).click();
     await expect(page.locator(target).first()).toBeVisible();
   }
+  await expect(page.getByRole('heading', { level: 1, name: 'Project Mgt' })).toBeVisible();
+  await expect(page).toHaveTitle('Project Mgt · Agentic BI');
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Workspace' })
+      .getByRole('link', { name: 'Project Mgt', exact: true }),
+  ).toHaveAttribute('aria-current', 'page');
+  await page.getByRole('link', { name: 'Data & access' }).click();
+  await expect(page).toHaveTitle('Data & access · Agentic BI');
+  await page.goBack();
+  await expect(page).toHaveTitle('Project Mgt · Agentic BI');
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1, name: 'Project Mgt' })).toBeVisible();
+  await expect(page).toHaveTitle('Project Mgt · Agentic BI');
   if (demo) expect(outgoing).toEqual([]);
 });
 test('store productivity, movement, channel economics and feedback use different drill paths', async ({
@@ -85,6 +99,10 @@ test('mobile layouts keep the first field, monthly axes and decision controls re
   await expect(first).toBeVisible();
   expect((await first.boundingBox())!.height).toBeLessThan(88);
   await button(page, 'New execution plan').click();
+  const footer = page.getByRole('dialog').locator('.modal-footer');
+  const cancel = (await footer.getByRole('button', { name: 'Cancel' }).boundingBox())!;
+  const save = (await footer.getByRole('button', { name: 'Save execution plan' }).boundingBox())!;
+  expect(cancel.y + cancel.height / 2).toBeCloseTo(save.y + save.height / 2, 0);
   await page.getByLabel('Field representative').selectOption('Maya Brooks');
   await button(page, 'Suggest targets & actions').click();
   await expect(page.getByLabel(/Listing strategy/)).not.toBeEmpty();
@@ -131,7 +149,69 @@ test('mobile layouts keep the first field, monthly axes and decision controls re
     await fits();
   }
 });
-test('a Notebook finding can become a cited Q output and demo reset is isolated', async ({ page }) => {
+if (demo) {
+  test('the restore panel keeps its controls and focus ring inside the card', async ({ page }) => {
+    await go(page, 'access');
+    const workspace = page.getByLabel('Demo workspace');
+    const card = page.locator('section').filter({ has: workspace });
+    const restore = button(page, 'Restore sample');
+    const cancel = button(page, 'Cancel');
+    const replace = button(page, 'Replace local records');
+    await expect(workspace).toBeVisible();
+    await expect(workspace.locator('option[value="q"]')).toHaveText('Project Mgt');
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1440, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await workspace.focus();
+      const bounds = (await card.boundingBox())!;
+      const title = (await card.getByRole('heading').boundingBox())!;
+      const source = (await page.locator('.content-page h2').first().boundingBox())!;
+      const field = (await workspace.boundingBox())!;
+      expect(title.x).toBeCloseTo(source.x, 0);
+      expect(title.y - bounds.y).toBeGreaterThanOrEqual(12);
+      expect(field.x).toBeCloseTo(title.x, 0);
+      expect(field.x - bounds.x).toBeGreaterThanOrEqual(12);
+      await page.keyboard.press('Tab');
+      await expect(restore).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(replace).toBeVisible();
+      const panel = (await card.boundingBox())!;
+      const action = (await replace.boundingBox())!;
+      expect((await cancel.boundingBox())!.y).toBeCloseTo(action.y, 0);
+      expect(panel.x + panel.width - action.x - action.width).toBeGreaterThanOrEqual(12);
+      expect(panel.y + panel.height - action.y - action.height).toBeGreaterThanOrEqual(12);
+      await cancel.click();
+    }
+    await workspace.selectOption('delivery');
+    await restore.click();
+    await replace.click();
+    await expect(card.getByRole('status')).toHaveText('Sample restored in this browser.');
+    expect(await card.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBeTruthy();
+  });
+}
+
+test('compact trend lines stay inside their own metric at small widths', async ({ page }) => {
+  await go(page, 'business');
+  const lines = page.locator('.kpi-bottom > svg');
+  await expect(lines).toHaveCount(4);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 360, 390, 701, 1180]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(
+      await lines.evaluateAll((items) =>
+        items.every((line) => {
+          const row = line.parentElement!.getBoundingClientRect();
+          const spark = line.getBoundingClientRect();
+          return spark.width > 0 && spark.right <= row.right + 1;
+        }),
+      ),
+    ).toBeTruthy();
+  }
+});
+
+test('a Notebook finding can become a cited project output and demo reset is isolated', async ({
+  page,
+}) => {
   await page.goto('./');
   await button(page, 'Save').click();
   await expect(button(page, 'Saved')).toBeVisible();

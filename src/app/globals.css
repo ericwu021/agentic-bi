@@ -528,6 +528,7 @@ summary {
   margin-top: auto;
 }
 .kpi-bottom > svg {
+  flex-shrink: 1;
   color: #9aacc9;
   min-width: 0;
   max-width: 46%;

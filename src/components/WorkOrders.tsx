@@ -107,7 +107,7 @@ export function WorkOrders({
     );
   return (
     <div className="stack">
-      <div className="op-head">
+      <div className="op-head order-tools">
         <div className="op-filters">
           <Filter
             name="Work order brand"

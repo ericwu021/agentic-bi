@@ -3,7 +3,7 @@ import { CornerDownRight, Edit3, Paperclip, Pin, Reply, Send, Sparkles, Trash2, 
 import { dateLabel, only, type DocFile, type Post } from '@/lib/operations/common';
 import { canEditOutput, outputLocked, official } from '@/lib/operations/q';
 import { Avatar, TextFile, downloadText } from './Operations';
-import { memberRole, type ItemProps } from './ProjectForms';
+import { memberRole, projectAuthor, type ItemProps } from './ProjectForms';
 
 function threaded(posts: Post[]) {
   const roots = new Map<string, Post[]>(),
@@ -111,7 +111,7 @@ export function QDiscussion({
         {target && (
           <div className="op-head reply-target">
             <span>
-              Replying to <b>{target.author}</b> · {target.body.slice(0, 90)}
+              Replying to <b>{projectAuthor(target.author)}</b> · {target.body.slice(0, 90)}
             </span>
             <button className="icon" type="button" aria-label="Cancel reply" onClick={() => setParent('')}>
               <X size={14} />
@@ -197,10 +197,10 @@ export function QDiscussion({
               ((sent || focus) === m.id ? ' highlight' : '')
             }
           >
-            <Avatar name={m.author} />
+            <Avatar name={projectAuthor(m.author)} />
             <div>
               <div className="op-line">
-                <strong>{m.author}</strong>
+                <strong>{projectAuthor(m.author)}</strong>
                 <span className="tag cold">{memberRole(model, m.author)}</span>
                 {pinned?.post === m.id && <span className="tag">Pinned</span>}
                 <small className="push">
@@ -210,7 +210,7 @@ export function QDiscussion({
               </div>
               {replyTo && (
                 <small>
-                  <CornerDownRight size={12} /> {replyTo.author}
+                  <CornerDownRight size={12} /> {projectAuthor(replyTo.author)}
                 </small>
               )}
               {editing === m.id && mine ? (

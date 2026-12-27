@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, CheckCheck, Download, Inbox, Search } from 'lucid
 import { dateLabel } from '@/lib/operations/common';
 import { canManage, knowledge, mentions, type LibraryEntry } from '@/lib/operations/q';
 import { Avatar, Filter, Pages, downloadText } from './Operations';
-import { type QModel } from './ProjectForms';
+import { projectAuthor, type QModel } from './ProjectForms';
 export type Section = 'discussion' | 'output' | 'vote';
 export type Locate = (project: string, node: string, pane: Section, anchor?: string) => void;
 const kind = (r: LibraryEntry) =>
@@ -219,10 +219,10 @@ export function QInbox({ model, locate }: Props) {
       </div>
       {unseen.map(({ p, n, m }) => (
         <div key={m.id} className="op-post panel-pad op-divider">
-          <Avatar name={m.author} />
+          <Avatar name={projectAuthor(m.author)} />
           <div>
             <div className="op-head">
-              <strong>{m.author}</strong>
+              <strong>{projectAuthor(m.author)}</strong>
               <small>{dateLabel(m.at, true)}</small>
             </div>
             <p className="op-detail">

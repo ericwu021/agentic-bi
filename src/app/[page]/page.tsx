@@ -1,7 +1,14 @@
 import { notFound } from 'next/navigation';
-import { reportIdFromPath } from '@/lib/catalog';
+import { pageTitle, reportIdFromPath } from '@/lib/catalog';
 import Workspace from '@/components/Workspace';
-export default async function View({ params }: { params: Promise<{ page: string }> }) {
+type Props = { params: Promise<{ page: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const view = reportIdFromPath((await params).page);
+  return view ? { title: pageTitle(view) } : {};
+}
+
+export default async function View({ params }: Props) {
   const view = reportIdFromPath((await params).page);
   if (!view) notFound();
   return <Workspace initial={view} />;

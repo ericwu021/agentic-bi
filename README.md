@@ -10,7 +10,7 @@ Agentic BI is an open-source TypeScript framework for building analytics that te
 | --- | --- |
 | **Replenishment** | [Enter an execution plan](https://ericwu021.github.io/agentic-bi/?view=replenish&tab=plans&entry=1) for two stores. Set listing and stockout targets, record actions and review progress. |
 | **O2O** | Compare [keyword trends](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=keywords&month=2026-06) with [investment and cost ratios](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=investment&month=2026-06). Inspect a proposal in [smart work orders](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=orders) and record a decision. |
-| **Q** | [Open a cross-functional project](https://ericwu021.github.io/agentic-bi/?view=q&project=availability&item=stock). Reply to the team, pin an output, vote on a version and [find the decision](https://ericwu021.github.io/agentic-bi/?view=q&tab=knowledge). |
+| **Project Mgt** | [Open a cross-functional project](https://ericwu021.github.io/agentic-bi/?view=q&project=availability&item=stock). Reply to the team, pin an output, vote on a version and [find the decision](https://ericwu021.github.io/agentic-bi/?view=q&tab=knowledge). |
 
 The demo runs in your browser with fictional data. No sign-in, API key or database is required. Changes stay in your browser. Use fictional entries only.
 
@@ -28,9 +28,9 @@ The demo runs in your browser with fictional data. No sign-in, API key or databa
 
 [![Shared work order board with campaign and store supply queues, work in progress, reviews and declines](docs/assets/work-orders.png)](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=orders)
 
-**4. Keep the agreement.** In [Q](https://ericwu021.github.io/agentic-bi/?view=q&project=availability&item=stock), Growth, Field sales, Supply and Finance share a project. Move work between stages, discuss a blocker and pin a team message as a versioned output. Search **Knowledge** for `Thursday` to find the original discussion, attachment and operating rule.
+**4. Keep the agreement.** In [Project Mgt](https://ericwu021.github.io/agentic-bi/?view=q&project=availability&item=stock), Growth, Field sales, Supply and Finance share a project. Move work between stages, discuss a blocker and pin a team message as a versioned output. Search **Knowledge** for `Thursday` to find the original discussion, attachment and operating rule.
 
-[![Q project showing stages, work items, accountable teammates, the current output and a threaded discussion](docs/assets/q-project.png)](https://ericwu021.github.io/agentic-bi/?view=q&project=availability&item=stock)
+[![Project Mgt showing stages, work items, accountable teammates, the current output and a threaded discussion](docs/assets/project-mgt.png)](https://ericwu021.github.io/agentic-bi/?view=q&project=availability&item=stock)
 
 [Walk through the workflows, formulas and decision rules →](docs/workflows.md)
 
@@ -59,7 +59,7 @@ Open [Overview](https://ericwu021.github.io/agentic-bi/?view=business) and selec
 
 [![Overview with comparison dates, revenue breakdown, agent analysis and the tool results behind it](docs/assets/overview.png)](https://ericwu021.github.io/agentic-bi/?view=business)
 
-Save the answer to [Notebook](https://ericwu021.github.io/agentic-bi/?view=notebook). In Q, open **Core output → From Notebook** to include the finding, its scope and tool evidence in a project.
+Save the answer to [Notebook](https://ericwu021.github.io/agentic-bi/?view=notebook). In **Project Mgt**, open **Core output → From Notebook** to include the finding, its scope and tool evidence in a project.
 
 The other reports have their own drill paths. Explore [store productivity](https://ericwu021.github.io/agentic-bi/?view=stores), [product movement](https://ericwu021.github.io/agentic-bi/?view=trace), [channel economics](https://ericwu021.github.io/agentic-bi/?view=omni) and [customer feedback](https://ericwu021.github.io/agentic-bi/?view=social).
 
@@ -70,7 +70,7 @@ The other reports have their own drill paths. Explore [store productivity](https
 | Reports and calculations | [Report catalog](src/lib/catalog.ts), [metric evaluation](src/lib/data/source.ts) and [specialized views](src/lib/operations/reportViews.ts) |
 | Data | [CSV contract](docs/data.md), [DuckDB snapshot](src/lib/data/duckSnapshotStore.ts) and [operational inputs](src/lib/operations/adapters.ts) |
 | Agents and tools | [Agent loop](src/lib/agent/adHocAgentRun.ts), [optional model](docs/models.md) and [MCP guide](docs/mcp.md) |
-| Workflows | [Execution plans](src/lib/operations/field.ts), [work orders](src/lib/operations/orders.ts) and [Q projects](src/lib/operations/q.ts) |
+| Workflows | [Execution plans](src/lib/operations/field.ts), [work orders](src/lib/operations/orders.ts) and [Project Mgt](src/lib/operations/q.ts) |
 | State and access | [Command validation](src/lib/operations/engine.ts), [SQLite persistence](src/lib/operations/repository.ts) and [security policy](SECURITY.md) |
 
 The local Next.js application exposes up to 23 read-only analytics tools via the Model Context Protocol (MCP). Workflow suggestions use local rules. Decisions stay in the workspace. No bid, purchase or shipment is sent to an external service. The member selector simulates teammates in one trusted workspace. A shared deployment needs authentication and access controls.

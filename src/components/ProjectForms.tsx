@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { pageName } from '@/lib/catalog';
 import { Plus, Users, X } from 'lucide-react';
 import { ancestors, canMoveTo, itemNo, type FlowNode, type Project } from '@/lib/operations/q';
 import { only, type Actor } from '@/lib/operations/common';
@@ -7,6 +8,7 @@ import { Avatar, Dialog, Filter, type AreaModel } from './Operations';
 export type QModel = AreaModel<'q'>;
 export type ItemProps = { model: QModel; p: Project; n: FlowNode };
 export type PickItem = (project: string, node?: string) => void;
+export const projectAuthor = (name: string) => (name === 'Q' ? pageName('q') : name);
 export const memberRole = (model: QModel, name: string) =>
   model.view!.state.people.find((x) => x.name === name)?.role ??
   (name === 'SI' ? 'Local assistant' : name === 'Q' ? 'Decision log' : 'Member');

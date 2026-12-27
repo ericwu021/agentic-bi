@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { request, explain } from './api';
 import { preview } from './edition';
 import { Check, ChevronRight, Minus } from 'lucide-react';
-import { reports, reportIds, type Page, type Workspace } from '@/lib/catalog';
+import { pageName, reports, reportIds, type Page, type Workspace } from '@/lib/catalog';
 
 export function Access({ info, tools, go }: { info: Workspace; tools: boolean; go: (p: Page) => void }) {
   const [area, choose] = useState('replenish');
@@ -71,13 +71,13 @@ export function Access({ info, tools, go }: { info: Workspace; tools: boolean; g
         </>
       )}
       {preview && !tools && (
-        <section className="ops panel panel-pad stack dense" style={{ marginBottom: 18 }}>
+        <section className="panel prose">
           <h2>Restore a demo workspace</h2>
           <p>
             Replace one workflow’s local records with the original sample. Other workspaces and Notebook
             entries stay unchanged.
           </p>
-          <div className="op-line">
+          <div className="ops restore-controls">
             <select
               aria-label="Demo workspace"
               value={area}
@@ -89,7 +89,7 @@ export function Access({ info, tools, go }: { info: Workspace; tools: boolean; g
             >
               <option value="replenish">Replenishment</option>
               <option value="delivery">O2O work orders</option>
-              <option value="q">Q projects</option>
+              <option value="q">{pageName('q')}</option>
             </select>
             {confirm ? (
               <>

@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { CalendarDays, ChevronDown, LoaderCircle, MapPin, Menu, Sparkles, X } from 'lucide-react';
 import {
   isReport,
+  pageName,
+  pageTitle,
   reportIdFromPath,
   reports,
   prettyDate,
@@ -42,16 +44,6 @@ function restore(info: Info, page: Page) {
   }
   return { report: isReport(page) ? page : info.reports[0], days: n, filters };
 }
-const pageName = (p: Page) =>
-  isReport(p)
-    ? reports[p].name
-    : p === 'q'
-      ? 'Q'
-      : p === 'notebook'
-        ? 'Notebook'
-        : p === 'mcp'
-          ? 'MCP tools'
-          : 'Data & access';
 function tabsFor(p: Page) {
   return p === 'replenish' || p === 'delivery' || p === 'q' || isDetail(p) ? workTabs[p] : undefined;
 }
@@ -155,8 +147,8 @@ export default function Workspace({ initial }: { initial?: Page }) {
     };
   }, [info]);
   useEffect(() => {
-    document.title = pageName(page) + ' · Agentic BI';
-  }, [page]);
+    if (info) document.title = pageTitle(page);
+  }, [info, page]);
   if (!info || !scope)
     return (
       <main className="centered">
