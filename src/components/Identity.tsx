@@ -32,15 +32,7 @@ const icons: Record<Page, LucideIcon> = {
   access: ShieldCheck,
 };
 export function Mark() {
-  return (
-    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 40 40" fill="none">
-      <path d="M2 26 20 16l18 10v4L20 40 2 30z" fill="#193ca8" />
-      <path d="M2 18 20 8l18 10v4L20 32 2 22z" fill="#3460ef" />
-      <path d="M2 10 20 0l18 10v4L20 24 2 14z" fill="#8dafff" />
-      <path d="M2 10 20 0l18 10-18 10z" fill="#517fff" />
-      <path d="m13 10 7-4 7 4-7 4z" fill="white" />
-    </svg>
-  );
+  return <img className="brand-mark" src="./icon.svg" alt="" width={30} height={30} />;
 }
 export function Sidebar({
   info,

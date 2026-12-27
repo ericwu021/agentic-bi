@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 250 189" width="250" height="189" role="img" aria-label="Agentic BI — Hummingbird">
+  <title>Agentic BI — Hummingbird</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #bird path { fill: #DAE9FF; }
+      #tail path { fill: #5B96FF; }
+      #feathers { filter: brightness(1.2); }
+    }
+  </style>
+  <g id="hummingbird-symbol">
+    <g id="feathers" transform="translate(7 -1) skewY(5)">
+      <rect x="5" y="0" width="67" height="15" rx="7.5" fill="#16b8cc"/>
+      <rect x="19" y="19" width="89" height="15" rx="7.5" fill="#15a2c9"/>
+      <rect x="37" y="38" width="92" height="15" rx="7.5" fill="#148cc6"/>
+      <rect x="54" y="57" width="88" height="15" rx="7.5" fill="#1477c4"/>
+      <rect x="71" y="76" width="69" height="15" rx="7.5" fill="#1361c1"/>
+      <rect x="89" y="95" width="28" height="15" rx="7.5" fill="#124bbe"/>
+    </g>
+    <g id="tail">
+      <path d="M89 135L18 151L92 114L122 100Z" fill="#124BBE"/>
+    </g>
+    <g id="bird">
+      <path d="M27 175L111 112C139 87 141 69 158 57Q173 44 196 56L246 33L197 70C165 86 184 121 108 133L63 184L75 148ZM170.3 63A5.2 5.2 0 1 0 180.7 63A5.2 5.2 0 1 0 170.3 63Z" fill="#102B57" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>

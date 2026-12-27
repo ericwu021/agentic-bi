@@ -9,6 +9,32 @@ async function ready(page: Page) {
   await expect(page.locator('.kpis')).toContainText('$967,947');
 }
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+test('the browser tab and both navigation layouts share a local icon', async ({ page }) => {
+  await ready(page);
+  const icon = page.locator('link[rel="icon"][type="image/svg+xml"]').first();
+  await expect(icon).toHaveAttribute('href', /icon\.svg/);
+  const path = await icon.evaluate((el: HTMLLinkElement) => new URL(el.href).pathname);
+  async function checkMark(area: string, size: number) {
+    const mark = page.locator(area + ' img');
+    await expect(mark).toBeVisible();
+    await expect(mark).toHaveAttribute('alt', '');
+    await expect(mark).toHaveCSS('width', size + 'px');
+    await expect(mark).toHaveCSS('height', size + 'px');
+    const src = await mark.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return image.currentSrc;
+    });
+    expect(new URL(src).origin).toBe(new URL(page.url()).origin);
+    expect(new URL(src).pathname).toBe(path);
+  }
+
+  await checkMark('.sidebar .brand', 30);
+  await page.setViewportSize({ width: 390, height: 844 });
+  if (demo) await checkMark('.mobile-brand', 22);
+  await button(page, 'Open navigation').click();
+  await checkMark('.sidebar.open .brand', 30);
+});
+
 test('follow a result from the overview to tool evidence, history and a portable note', async ({
   page,
 }) => {

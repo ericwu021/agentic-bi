@@ -1753,7 +1753,7 @@ footer button:hover {
     padding-bottom: 14px;
     border-bottom: 1px solid var(--line);
   }
-  .mobile-brand svg {
+  .mobile-brand .brand-mark {
     width: 22px;
     height: 22px;
   }

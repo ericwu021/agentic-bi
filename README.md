@@ -1,4 +1,4 @@
-# <img src="src/app/icon.svg" width="35" alt=""> Agentic BI Framework
+# <img src="docs/assets/hummingbird.svg" width="48" align="absmiddle" alt=""> Agentic BI Framework
 
 **[Open the interactive demo ↗](https://ericwu021.github.io/agentic-bi/)** · [Run locally](#run-locally) · [Connect your data](docs/data.md) · [Architecture](docs/architecture.md) · [Contribute](CONTRIBUTING.md)
 

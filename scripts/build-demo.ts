@@ -74,7 +74,8 @@ async function main() {
     outdir + '/index.html',
     html
       .replaceAll('app.js', 'app.js?v=' + (await revision('app.js')))
-      .replaceAll('app.css', 'app.css?v=' + (await revision('app.css'))),
+      .replaceAll('app.css', 'app.css?v=' + (await revision('app.css')))
+      .replaceAll('icon.svg', 'icon.svg?v=' + (await revision('icon.svg'))),
   );
   console.log('Browser demo built with synthetic snapshot', info.version);
 }
