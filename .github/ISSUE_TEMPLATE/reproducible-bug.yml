@@ -1,0 +1,27 @@
+name: Report a bug
+description: Share a small example that another person can reproduce.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic data. Report vulnerabilities privately through the Security tab.
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the report, filters, question and steps. Use the bundled sample if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened?
+      description: For a metric, include a hand calculation and the observation grain.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit, Node version and browser
+    validations:
+      required: true

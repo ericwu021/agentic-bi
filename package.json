@@ -1,0 +1,49 @@
+{
+  "name": "agentic-bi",
+  "version": "0.1.0",
+  "description": "Agentic BI Framework. One set of metrics for dashboards, AI agents, and MCP clients.",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": "github:ericwu021/agentic-bi",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "dev": "next dev --webpack -H 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "mcp": "tsx --env-file-if-exists=.env.local scripts/mcp.ts",
+    "ask": "tsx --env-file-if-exists=.env.local scripts/ask.ts",
+    "data:check": "tsx --env-file-if-exists=.env.local scripts/check.ts",
+    "format": "prettier --write src demo scripts tests *.ts *.mjs",
+    "format:check": "prettier --check src demo scripts tests *.ts *.mjs",
+    "build:demo": "tsx scripts/build-demo.ts",
+    "preview:demo": "node scripts/serve-demo.mjs"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "2.0.1-r.2",
+    "@fontsource-variable/inter": "6.0.1",
+    "@modelcontextprotocol/server": "2.6.0",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "papaparse": "5.7.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/papaparse": "5.5.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "esbuild": "0.28.2"
+  }
+}

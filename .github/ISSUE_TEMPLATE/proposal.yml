@@ -1,0 +1,22 @@
+name: Propose an improvement
+description: Suggest a report, data adapter, analytical tool or usability change.
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What decision are you trying to make?
+      description: Give a concrete example using invented data and names.
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Inputs, expected result and access boundaries
+      description: Which records count? What should happen with missing data? Which clients should see the result?
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: How would we know it works?
