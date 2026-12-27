@@ -26,6 +26,40 @@ function toolTitle(id: string) {
   if (id.startsWith('rank_')) return 'Segment ranking';
   return 'Metric comparison';
 }
+const exactAmount = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const signedAmount = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  signDisplay: 'exceptZero',
+});
+
+function RevenueEvidence({ output }: { output: Record<string, unknown> }) {
+  const { currentRevenue, previousRevenue, change, contributions } = output;
+  if (
+    typeof currentRevenue !== 'number' ||
+    typeof previousRevenue !== 'number' ||
+    typeof change !== 'number'
+  )
+    return null;
+  const top = Array.isArray(contributions) ? contributions[0] : undefined;
+  return (
+    <dl className="reconciliation" aria-label="Revenue comparison in USD">
+      <dt>Previous revenue</dt>
+      <dd>{exactAmount.format(previousRevenue)}</dd>
+      <dt>Current revenue</dt>
+      <dd>{exactAmount.format(currentRevenue)}</dd>
+      <dt className="net">Net change</dt>
+      <dd className="net">{signedAmount.format(change)}</dd>
+      {typeof top?.name === 'string' && typeof top.delta === 'number' && (
+        <>
+          <dt>{top.name} contribution</dt>
+          <dd>{signedAmount.format(top.delta)}</dd>
+        </>
+      )}
+    </dl>
+  );
+}
+
 export function Evidence({ analysis }: { analysis: Analysis }) {
   if (!analysis.evidence.length) return null;
   return (
@@ -47,7 +81,10 @@ export function Evidence({ analysis }: { analysis: Analysis }) {
               {String(e.output.source)} · {String(e.output.rows)} rows
               <br />
               {prettyDate(w.from)} – {prettyDate(w.to, true)}
+              <br />
+              vs. {prettyDate(w.previousFrom)} – {prettyDate(w.previousTo, true)}
             </p>
+            {e.tool === 'explain_growth' && <RevenueEvidence output={e.output} />}
             <pre>{JSON.stringify(e, null, 2)}</pre>
           </details>
         );

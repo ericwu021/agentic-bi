@@ -18,6 +18,14 @@ test('follow a result from the overview to tool evidence, history and a portable
   await expect(page.locator('.answer')).toContainText('82.6%');
   await page.getByText('2 tool results').click();
   await page.getByText('Revenue drivers', { exact: true }).click();
+  const comparison = page.getByLabel('Revenue comparison in USD');
+  await expect(comparison).toBeVisible();
+  await expect(comparison.locator('dd')).toHaveText([
+    '$813,959.72',
+    '$967,947.42',
+    '+$153,987.70',
+    '+$127,139.02',
+  ]);
   await expect(page.locator('.result pre').last()).toContainText('explain_growth');
   await expect(page.locator('.result pre').last()).toContainText('2026-06-30');
   await button(page, 'Save').click();
@@ -37,6 +45,8 @@ test('follow a result from the overview to tool evidence, history and a portable
   expect(text).toContain('Confirm the category split.');
   expect(text).toContain('explain_growth');
   expect(text).toContain('967947.42');
+  expect(text).toContain('"delta": 127139.02');
+  expect(text).toContain('"change": 153987.7,');
   await button(page, 'Remove analysis').click();
   await button(page, 'Delete').click();
   await expect(page.getByText('Save a finding to start')).toBeVisible();

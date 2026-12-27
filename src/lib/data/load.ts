@@ -2,6 +2,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import Papa from 'papaparse';
 import { dimensions, reportIds, reports, shift, type Dimension, type ReportId } from '../catalog';
+import { isMoney } from '../analysis/money';
 import { Problem } from '../problem';
 import { sample, required, extras, type Field, type Fact } from './sample';
 
@@ -40,7 +41,7 @@ export function parseCsv(text: string): Fact[] {
           invalid(`Invalid ${k} in record ${line}.`);
         fact[k as Dimension] = value;
       } else {
-        const money = ['revenue', 'spend', 'market'].includes(k);
+        const money = isMoney(k);
         if (!(money ? /^\d{1,9}(\.\d{1,2})?$/ : /^\d{1,9}$/).test(value))
           invalid(`Invalid ${k} in record ${line}.`);
         fact[k as Exclude<Field, Dimension | 'day'>] = Number(value);

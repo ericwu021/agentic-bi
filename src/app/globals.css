@@ -978,6 +978,31 @@ details[open] > summary svg:last-child,
   margin: 7px 0;
   color: var(--muted);
 }
+.reconciliation {
+  margin: 10px 0 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.reconciliation dt {
+  padding-right: 6px;
+}
+.reconciliation dd {
+  margin: 0;
+  color: #243352;
+  text-align: right;
+  max-width: 155px;
+}
+.reconciliation .net {
+  font-weight: 630;
+  padding-top: 6px;
+  border-top: 1px solid #dfe6f0;
+  color: #142648;
+}
 .result pre {
   font-size: 11.5px;
   line-height: 1.6;

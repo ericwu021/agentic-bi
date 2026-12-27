@@ -37,7 +37,7 @@ Let `q` be units sold and `p` be revenue divided by units. Subscripts 0 and 1 in
 | Price and mix | `q1 × (p1 − p0)` | −$342.71 |
 | Revenue change | Sum of the two contributions | +$153,987.70 |
 
-The price term includes shifts in product mix. The category breakdown is another way to partition the same change. Adding the category contributions to the price and volume contributions would count the increase twice.
+The adapters add currency in integer cents. Volume rounds to the nearest cent, with half cents rounded away from zero. Price and mix take the remaining cents so the two amounts always add up to the revenue change. The price term includes shifts in product mix. The category breakdown is another way to partition the same change. Adding the category contributions to the price and volume contributions would count the increase twice.
 
 ## Add a metric
 

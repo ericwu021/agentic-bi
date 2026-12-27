@@ -2,7 +2,8 @@ import { dimensions, shift, type Scope } from '../catalog';
 import type { DataInfo } from './load';
 import type { Fact } from './sample';
 import type { StoreGap } from './replenish';
-import { measures, type Source, type SnapshotRow } from './source';
+import { cents, isMoney } from '../analysis/money';
+import { fromCentSums, measures, type Source, type SnapshotRow } from './source';
 
 /** A small-data adapter used by the browser demo and parity tests. No network or filesystem access. */
 export function memorySource(info: DataInfo, rows: Fact[]): Source {
@@ -36,10 +37,13 @@ export function memorySource(info: DataInfo, rows: Fact[]): Source {
             sums.set(key, sum);
           }
           sum.n = Number(sum.n) + 1;
-          for (const f of fields) sum[f] = Number(sum[f]) + Number(row[f]);
+          for (const f of fields) {
+            const value = Number(row[f]);
+            sum[f] = Number(sum[f]) + (isMoney(f) ? cents(value) : value);
+          }
         }
       }
-      return Array.from(sums.values());
+      return fromCentSums(Array.from(sums.values()), fields);
     },
     async gaps(scope) {
       const from = shift(info.asOf, 1 - scope.days);

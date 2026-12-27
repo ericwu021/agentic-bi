@@ -17,6 +17,8 @@ import { buildMcpBridge } from '../src/lib/tools/adHocMcpBridge';
 import { fitToolResult } from '../src/lib/tools/toolResultFit';
 import { queryWorkbook } from '../src/lib/knowledge/adHocWorkbookQuery';
 import { runAdHocAgent } from '../src/lib/agent/adHocAgentRun';
+import { decomposeSalesDeltaByQuantity } from '../src/lib/analysis/growth';
+import { difference, dollars } from '../src/lib/analysis/money';
 import { rankStores } from '../src/lib/data/replenish';
 import { readScope } from '../src/lib/scope';
 after(closeSnapshot);
@@ -31,6 +33,12 @@ test('README analysis reconciles with the category breakdown and the growth brid
   assert.equal(b.count, 2688);
   near(b.current.ticket!, b.current.revenue! / b.current.orders!);
   const split = explainGrowth(b);
+  assert.equal(split.previousRevenue, 813959.72);
+  assert.equal(split.currentRevenue, 967947.42);
+  assert.equal(split.change, 153987.7);
+  assert.equal(split.volumeContribution, 154330.41);
+  assert.equal(split.priceContribution, -342.71);
+  assert.equal(split.contributions[0].delta, 127139.02);
   near(split.change, split.volumeContribution + split.priceContribution);
   near(
     split.change,
@@ -40,6 +48,20 @@ test('README analysis reconciles with the category breakdown and the growth brid
   assert.equal((split.contributions[0].netShare! * 100).toFixed(1), '82.6');
   assert.equal(change('revenue', b)?.toFixed(1), '18.9');
   assert.equal(b.window.previousTo, shift(b.window.from, -1));
+});
+test('growth reconciles to cents for a half-cent unit price, declining volume and unchanged revenue', () => {
+  for (const [currentUnits, expected] of [
+    [3, 0.01],
+    [1, -0.01],
+    [2, 0],
+  ] as const) {
+    const result = decomposeSalesDeltaByQuantity(0.01, 0.01, currentUnits, 2);
+    assert.equal(result.volumeContribution, expected);
+    assert.equal(result.priceContribution + result.volumeContribution, 0);
+  }
+  assert.equal(difference(0.1, 0.3), -0.2);
+  assert.equal(difference(114.32, 114.32), 0);
+  assert.throws(() => dollars(Number.MAX_SAFE_INTEGER + 1), /cent precision/);
 });
 test('all seven reports reconcile with tools in all three time windows', async () => {
   const s = await snapshot();

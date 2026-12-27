@@ -1,3 +1,4 @@
+import { dollars, isMoney } from '../analysis/money';
 import { reports, type MetricId, type ReportId, type Scope, type WindowInfo } from '../catalog';
 import type { DataInfo } from './load';
 import type { StoreGap } from './replenish';
@@ -5,6 +6,12 @@ import type { extras } from './sample';
 
 export type Measure = 'orders' | 'revenue' | 'units' | (typeof extras)[number];
 export type SnapshotRow = Record<string, number | string | boolean | null>;
+/** Both built-in adapters sum integer cents, then return dollar values to metric consumers. */
+export function fromCentSums(rows: SnapshotRow[], fields: Measure[]) {
+  const amounts = fields.filter(isMoney);
+  for (const row of rows) for (const key of amounts) row[key] = dollars(Number(row[key]));
+  return rows;
+}
 export interface Source extends DataInfo {
   select: (scope: Scope, window: WindowInfo) => Promise<SnapshotRow[]>;
   gaps: (scope: Scope) => Promise<StoreGap[]>;

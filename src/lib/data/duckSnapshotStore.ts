@@ -1,4 +1,5 @@
-import { measures, type Source, type SnapshotRow } from './source';
+import { isMoney } from '../analysis/money';
+import { fromCentSums, measures, type Source, type SnapshotRow } from './source';
 import { dimensions, shift, type Scope, type WindowInfo } from '../catalog';
 import { DuckDBInstance, type DuckDBConnection } from '@duckdb/node-api';
 import { load, type DataInfo } from './load';
@@ -112,18 +113,18 @@ export async function querySnapshot(
   });
 }
 // Version this process-wide slot when the adapter interface changes during hot reload.
-const state = globalThis as typeof globalThis & { agenticSnapshotV2?: Promise<OpenSnapshot> };
+const state = globalThis as typeof globalThis & { agenticSnapshotV3?: Promise<OpenSnapshot> };
 export async function snapshot() {
-  return (state.agenticSnapshotV2 ??= load()
+  return (state.agenticSnapshotV3 ??= load()
     .then(openSnapshot)
     .catch((e) => {
-      delete state.agenticSnapshotV2;
+      delete state.agenticSnapshotV3;
       throw e;
     }));
 }
 export async function closeSnapshot() {
-  const s = state.agenticSnapshotV2;
-  delete state.agenticSnapshotV2;
+  const s = state.agenticSnapshotV3;
+  delete state.agenticSnapshotV3;
   if (s) retire(await s);
 }
 
@@ -137,14 +138,17 @@ async function select(s: OpenSnapshot, scope: Scope, { from, to, previousFrom }:
       clauses.push(`"${d}" = ?`);
       values.push(filters[d]!);
     }
-  const cols = measures(report).map((k) => `SUM("${k}") AS "${k}"`);
+  const fields = measures(report);
+  const cols = fields.map((k) =>
+    isMoney(k) ? `SUM(CAST(ROUND("${k}" * 100) AS BIGINT)) AS "${k}"` : `SUM("${k}") AS "${k}"`,
+  );
   const sql = `WITH selected AS (
  SELECT *, CASE WHEN "day" >= ? THEN 'current' ELSE 'previous' END AS period
  FROM facts WHERE ${clauses.join(' AND ')})
  SELECT period, "day", region, location, category, product, channel, COUNT(*) AS n, ${cols.join(',')}
  FROM selected
  GROUP BY period, GROUPING SETS ((), ("day"), (region), (region,location), (category), (category,product), (channel))`;
-  return querySnapshot(s, sql, values);
+  return fromCentSums(await querySnapshot(s, sql, values), fields);
 }
 async function gaps(s: OpenSnapshot, scope: Scope) {
   const values = [shift(s.asOf, 1 - scope.days)];

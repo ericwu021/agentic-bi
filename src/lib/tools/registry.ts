@@ -11,6 +11,7 @@ import {
   type Scope,
   type MetricId,
 } from '../catalog';
+import { difference } from '../analysis/money';
 import { decomposeSalesDeltaByQuantity, quantile } from '../analysis/growth';
 import type { Source } from '../data/source';
 import { readBoard } from '../data/board';
@@ -85,11 +86,11 @@ export function explainGrowth(b: Board) {
   const { current: a, previous: p } = b;
   if (a.units == null || a.revenue == null || p.units == null || p.revenue == null || !a.units || !p.units)
     throw new Problem(422, 'Both periods need positive unit sales for a price and volume split.');
-  const change = a.revenue - p.revenue;
+  const change = difference(a.revenue, p.revenue);
   const split = decomposeSalesDeltaByQuantity(a.revenue, p.revenue, a.units, p.units);
   const contributions = b.breakdown.category
     .map((row) => {
-      const delta = (row.current.revenue ?? 0) - (row.previous.revenue ?? 0);
+      const delta = difference(row.current.revenue ?? 0, row.previous.revenue ?? 0);
       return {
         name: row.key,
         delta,
@@ -100,11 +101,13 @@ export function explainGrowth(b: Board) {
     .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
   return {
     ...sourceOf(b),
+    currentRevenue: a.revenue,
+    previousRevenue: p.revenue,
     change,
     ...split,
     contributions,
     method:
-      'Volume uses the prior unit price. Price and mix use current volume. New or missing categories contribute their observed side only. This is an arithmetic split, not causal attribution.',
+      'Volume uses the prior unit price. Price and mix use current volume and include the rounding residual. New or missing categories contribute their observed side only. This is an arithmetic split, not causal attribution.',
   };
 }
 

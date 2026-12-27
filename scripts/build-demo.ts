@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { build } from 'esbuild';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -64,11 +65,16 @@ async function main() {
   );
   await writeFile(outdir + '/third-party.txt', licenses.join('\n\n'));
   const html = await readFile('demo/index.html', 'utf8');
+  const revision = async (file: string) =>
+    createHash('sha256')
+      .update(await readFile(outdir + '/' + file))
+      .digest('hex')
+      .slice(0, 12);
   await writeFile(
     outdir + '/index.html',
     html
-      .replaceAll('app.js', 'app.js?v=' + info.version)
-      .replaceAll('app.css', 'app.css?v=' + info.version),
+      .replaceAll('app.js', 'app.js?v=' + (await revision('app.js')))
+      .replaceAll('app.css', 'app.css?v=' + (await revision('app.css'))),
   );
   console.log('Browser demo built with synthetic snapshot', info.version);
 }
