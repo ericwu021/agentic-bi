@@ -1,4 +1,4 @@
-# How an answer is built
+# How the framework works
 
 The report is the access boundary. The metric definition is the shared calculation. Tool results carry the scope needed to reproduce an answer.
 
@@ -15,6 +15,14 @@ flowchart LR
   Tools --> Agent["Local rules or model"]
   Tools --> MCP["MCP clients"]
   Agent --> Notes["Notebook and export"]
+  CSV --> Facts["Validated observations and supplements"]
+  Sample --> Facts
+  Facts --> Reports["Operational reports"]
+  Reports --> Actions["Plan or order decision"]
+  Notes --> Q["Q discussion, version and decision"]
+  Actions --> Commands["Validate scope, data version and revision"]
+  Q --> Commands
+  Commands --> State["Browser storage or SQLite"]
 ```
 
 ## Trace a question
@@ -39,6 +47,18 @@ Let `q` be units sold and `p` be revenue divided by units. Subscripts 0 and 1 in
 
 The adapters add currency in integer cents. Volume rounds to the nearest cent, with half cents rounded away from zero. Price and mix take the remaining cents so the two amounts always add up to the revenue change. The price term includes shifts in product mix. The category breakdown is another way to partition the same change. Adding the category contributions to the price and volume contributions would count the increase twice.
 
+## Trace a workflow
+
+A user can make a decision in a workspace without granting an analytical tool write access.
+
+1. [The server](../src/app/api/operations/route.ts) checks the report policy and selects the workspace. [Supplemental adapters](../src/lib/operations/adapters.ts) validate the roster, attribution and stock records needed for that view. The [browser entry point](../demo/operations.ts) uses only the built-in sample.
+2. [Execution plans](../src/lib/operations/field.ts) freeze the representative, filters and baseline at entry. [O2O](../src/lib/operations/o2o.ts) reconciles investment with sales. [Work orders](../src/lib/operations/orders.ts) keep each brand's campaign and supply queues separate.
+3. [Q](../src/lib/operations/q.ts) connects a project, its stages and work items to discussions and output versions. A vote binds to one version and a fixed voter list. A project lead can record a separate decision with a rationale. Knowledge search indexes the workspace records and preserves links to the source.
+4. [The command engine](../src/lib/operations/engine.ts) validates each action and checks its data version and prior revision. A stale write returns a conflict. [SQLite](../src/lib/operations/repository.ts) serializes updates in a transaction. The browser uses the Web Locks API where available and stores the latest state on the site origin.
+5. Opening a workspace evaluates due votes, new batches of work orders and progress checks. There is no unattended worker. Member switching simulates roles within one workspace. See the [interaction guide](workflows.md) for the user-visible behavior.
+
+The [specialized views](../src/lib/operations/reportViews.ts) read validated facts from the same snapshot. The channel view calculates price and volume effects per channel and product before summing them. Overview calculates them on the full selected mix. Both reconcile to total revenue change. Their allocation between volume and price can differ.
+
 ## Add a metric
 
 For example, a team might want units per order.
@@ -61,9 +81,9 @@ Bind filters as parameters and keep identifiers in reviewed code. Give the adapt
 | Capability | Browser demo | Local server |
 | --- | --- | --- |
 | Data | Generated sample | Generated sample or validated CSV |
-| Computation | In-memory adapter | DuckDB in memory |
+| Computation | In-memory adapter and workflow rules | DuckDB in memory and TypeScript on validated observations |
 | Answers | Deterministic tools | Deterministic tools and optional model |
-| Saved work | Browser storage | SQLite |
+| Plans, orders and projects | Local rules and browser storage | Local rules and SQLite |
 | External MCP | Connection guide | stdio or opt-in HTTP |
 
-The static build imports a browser entry point with no server credentials. It rejects unexpected server modules and disables network connections from the application. [Browser tests](../tests/workspace.spec.ts) verify this behavior. Local access assumptions and deployment requirements are in [SECURITY.md](../SECURITY.md).
+The static build imports a browser entry point with no server credentials. It rejects unexpected server modules and disables network connections from the application. [Browser tests](../tests/report-views.spec.ts) verify this behavior. Local access assumptions and deployment requirements are in [SECURITY.md](../SECURITY.md).

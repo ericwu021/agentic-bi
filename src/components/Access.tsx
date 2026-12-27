@@ -1,8 +1,13 @@
+import { useState } from 'react';
+import { request, explain } from './api';
 import { preview } from './edition';
 import { Check, ChevronRight, Minus } from 'lucide-react';
 import { reports, reportIds, type Page, type Workspace } from '@/lib/catalog';
 
 export function Access({ info, tools, go }: { info: Workspace; tools: boolean; go: (p: Page) => void }) {
+  const [area, choose] = useState('replenish');
+  const [confirm, check] = useState(false);
+  const [message, say] = useState('');
   const ids = tools ? info.mcpReports : info.reports;
   return (
     <div className="content-page">
@@ -51,8 +56,8 @@ export function Access({ info, tools, go }: { info: Workspace; tools: boolean; g
                 ? 'A model is configured. Selecting Model sends the question and tool results to that provider.'
                 : 'Local tools are active. No model endpoint is configured.'}{' '}
               {preview
-                ? 'Saved analyses use your browser storage.'
-                : 'Saved analyses live in a local SQLite file.'}
+                ? 'Saved work uses your browser storage. Use fictional content only.'
+                : 'Saved work lives in local SQLite files. The member selector simulates roles.'}
             </p>
             <a
               className="inline"
@@ -64,6 +69,62 @@ export function Access({ info, tools, go }: { info: Workspace; tools: boolean; g
             </a>
           </section>
         </>
+      )}
+      {preview && !tools && (
+        <section className="ops panel panel-pad stack dense" style={{ marginBottom: 18 }}>
+          <h2>Restore a demo workspace</h2>
+          <p>
+            Replace one workflow’s local records with the original sample. Other workspaces and Notebook
+            entries stay unchanged.
+          </p>
+          <div className="op-line">
+            <select
+              aria-label="Demo workspace"
+              value={area}
+              onChange={(e) => {
+                choose(e.target.value);
+                say('');
+                check(false);
+              }}
+            >
+              <option value="replenish">Replenishment</option>
+              <option value="delivery">O2O work orders</option>
+              <option value="q">Q projects</option>
+            </select>
+            {confirm ? (
+              <>
+                <button className="op-btn" onClick={() => check(false)}>
+                  Cancel
+                </button>
+                <button
+                  className="op-btn danger"
+                  onClick={async () => {
+                    try {
+                      await request('/api/demo-reset?area=' + area, 'restore');
+                      say('Sample restored in this browser.');
+                    } catch (e) {
+                      say(explain(e));
+                    }
+                    check(false);
+                  }}
+                >
+                  Replace local records
+                </button>
+              </>
+            ) : (
+              <button
+                className="op-btn"
+                onClick={() => {
+                  check(true);
+                  say('');
+                }}
+              >
+                Restore sample
+              </button>
+            )}
+            {message && <span role="status">{message}</span>}
+          </div>
+        </section>
       )}
       <section className="panel breakdown">
         <div className="panel-top">

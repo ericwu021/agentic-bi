@@ -116,8 +116,8 @@ export const reports: Record<ReportId, Report> = {
     fields: [],
   },
   delivery: {
-    name: 'Instant delivery',
-    description: 'Conversion and ad efficiency on the Delivery channel',
+    name: 'O2O',
+    description: 'Keyword trends, investment, cost ratios and smart work orders',
     keys: ['revenue', 'spend', 'costRatio', 'conversion'],
     group: 'products',
     question: 'Which category has the highest cost ratio?',
@@ -164,7 +164,7 @@ export const reports: Record<ReportId, Report> = {
     fields: ['positive', 'negative', 'neutral'],
   },
 };
-export const workspacePages = ['q', 'mcp', 'access'] as const;
+export const workspacePages = ['q', 'notebook', 'mcp', 'access'] as const;
 export type Page = ReportId | (typeof workspacePages)[number];
 export const labels: Record<Dimension, string> = {
   region: 'Region',
@@ -183,6 +183,8 @@ export function reportIdFromPath(pathname: string | undefined): Page | null {
   } catch {
     return null;
   }
+  if (slug === 'o2o') return 'delivery';
+  if (slug === 'replenishment') return 'replenish';
   return isReport(slug) || workspacePages.some((p) => p === slug) ? (slug as Page) : null;
 }
 export type Filters = Partial<Record<Dimension, string>>;

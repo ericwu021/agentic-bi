@@ -23,6 +23,13 @@ import { Kpis, Trend } from './Trend';
 import Breakdown from './Breakdown';
 import Assistant from './Analysis';
 import Notebook from './Notebook';
+import { Tabs, workTabs } from './Operations';
+import { isDetail } from '@/lib/operations/reportViews';
+import ReportView from './ReportView';
+import Q from './Q';
+import O2O from './O2O';
+import Replenishment from './Replenishment';
+import { WorkflowLinks } from './WorkflowLinks';
 import { Access } from './Access';
 
 function restore(info: Info, page: Page) {
@@ -36,11 +43,29 @@ function restore(info: Info, page: Page) {
   return { report: isReport(page) ? page : info.reports[0], days: n, filters };
 }
 const pageName = (p: Page) =>
-  isReport(p) ? reports[p].name : p === 'q' ? 'Notebook' : p === 'mcp' ? 'MCP tools' : 'Data & access';
-function path(page: Page, scope: Scope) {
-  if (!isReport(page)) return preview ? '?view=' + page : '/' + page;
+  isReport(p)
+    ? reports[p].name
+    : p === 'q'
+      ? 'Q'
+      : p === 'notebook'
+        ? 'Notebook'
+        : p === 'mcp'
+          ? 'MCP tools'
+          : 'Data & access';
+function tabsFor(p: Page) {
+  return p === 'replenish' || p === 'delivery' || p === 'q' || isDetail(p) ? workTabs[p] : undefined;
+}
+function getTab(p: Page) {
+  const items = tabsFor(p);
+  const value = new URLSearchParams(location.search).get('tab');
+  return items?.find(([key]) => key === value)?.[0] ?? items?.[0][0] ?? 'analytics';
+}
+function path(page: Page, scope: Scope, tab?: string) {
+  if (!isReport(page))
+    return (preview ? '?view=' + page : '/' + page) + (tab ? (preview ? '&' : '?') + 'tab=' + tab : '');
   const params = new URLSearchParams(scopeParams(scope));
   params.delete('report');
+  if (tab) params.set('tab', tab);
   return preview ? '?view=' + page + '&' + params : '/' + page + '?' + params;
 }
 function Loading({ text }: { text: string }) {
@@ -54,6 +79,9 @@ export default function Workspace({ initial }: { initial?: Page }) {
   const [info, setInfo] = useState<Info>();
   const [page, setPage] = useState<Page>(initial ?? 'business');
   const [scope, setScope] = useState<Scope>();
+  const [tab, setTab] = useState('analytics');
+  const tabs = tabsFor(page);
+  const analytics = isReport(page) && (!tabs || tab === 'analytics');
   const [board, setBoard] = useState<Board>();
   const [metric, setMetric] = useState<MetricId>('revenue');
   const [error, setError] = useState('');
@@ -68,6 +96,7 @@ export default function Workspace({ initial }: { initial?: Page }) {
         const p = initial ?? data.reports[0];
         const value = restore(data, p);
         setInfo(data);
+        setTab(getTab(p));
         setPage(p);
         setScope(value);
         setMetric(reports[value.report].keys[0]);
@@ -78,7 +107,7 @@ export default function Workspace({ initial }: { initial?: Page }) {
     return () => ac.abort();
   }, [initial]);
   useEffect(() => {
-    if (!info || !scope || !isReport(page)) return;
+    if (!info || !scope || !isReport(page) || !analytics) return;
     setBoard(undefined);
     setError('');
     if (!info.reports.includes(page)) {
@@ -94,7 +123,7 @@ export default function Workspace({ initial }: { initial?: Page }) {
         if (!ac.signal.aborted) setError(explain(e));
       });
     return () => ac.abort();
-  }, [page, scope, info]);
+  }, [page, scope, info, analytics]);
   useEffect(() => {
     if (!info) return;
     const change = () => {
@@ -105,6 +134,7 @@ export default function Workspace({ initial }: { initial?: Page }) {
         s = restore(info, p);
       setScope(s);
       setPage(p);
+      setTab(getTab(p));
       setMetric(reports[s.report].keys[0]);
       setMenu(false);
       setAssistant(false);
@@ -148,6 +178,7 @@ export default function Workspace({ initial }: { initial?: Page }) {
     const value = next ?? { report: isReport(p) ? p : scope.report, days: scope.days, filters: {} };
     setMetric(reports[value.report].keys[0]);
     setPage(p);
+    setTab(tabsFor(p)?.[0][0] ?? 'analytics');
     setScope(value);
     setError('');
     setBoard(undefined);
@@ -160,7 +191,7 @@ export default function Workspace({ initial }: { initial?: Page }) {
     setBoard(undefined);
     setScope(value);
     setError('');
-    window.history.pushState(null, '', path(page, value));
+    window.history.pushState(null, '', path(page, value, tabs ? tab : undefined));
   };
   const selectRegion = (region: string) => {
     const filters = { ...scope.filters };
@@ -169,11 +200,21 @@ export default function Workspace({ initial }: { initial?: Page }) {
     else delete filters.region;
     update({ ...scope, filters });
   };
+  const changeTab = (value: string) => {
+    if (!tabs || !tabs.some(([key]) => key === value)) return;
+    setTab(value);
+    setError('');
+    setAssistant(false);
+    const url = new URL(location.href);
+    url.searchParams.set('tab', value);
+    window.history.pushState(null, '', url.toString());
+    window.scrollTo({ top: 0 });
+  };
   const hasBoard = isReport(page) && board;
   const activeFilters = dimensions.filter((d) => scope.filters[d] && d !== 'region');
-  const showAside = isReport(page) && !hidden;
+  const showAside = analytics && !hidden;
   return (
-    <div className={'shell' + (showAside ? ' with-assistant' : '')}>
+    <div className={'shell' + (page === 'q' ? ' q-area' : '') + (showAside ? ' with-assistant' : '')}>
       <Sidebar info={info} page={page} open={menu} close={() => setMenu(false)} go={go} />
       <main
         className="main"
@@ -203,7 +244,7 @@ export default function Workspace({ initial }: { initial?: Page }) {
               Interactive demo
             </a>
           )}
-          {isReport(page) && (
+          {analytics && (
             <button
               className={'primary ask-toggle push' + (hidden ? ' show' : '')}
               onClick={() => {
@@ -216,7 +257,26 @@ export default function Workspace({ initial }: { initial?: Page }) {
             </button>
           )}
         </header>
-        {isReport(page) && (
+        {page === 'business' && info.reports.includes('business') && <WorkflowLinks info={info} />}
+        {tabs && <Tabs items={tabs} tab={tab} onChange={changeTab} />}
+        {isReport(page) && !analytics && !info.reports.includes(page) && (
+          <div className="panel empty">
+            <h2>This report is unavailable in your workspace.</h2>
+            <button className="primary" onClick={() => go(home)}>
+              Back to reports
+            </button>
+          </div>
+        )}
+        {page === 'replenish' && !analytics && info.reports.includes(page) && (
+          <Replenishment tab={tab} onTab={changeTab} />
+        )}
+        {page === 'delivery' && !analytics && info.reports.includes(page) && (
+          <O2O tab={tab} onTab={changeTab} canPlan={info.reports.includes('replenish')} />
+        )}
+        {isDetail(page) && !analytics && info.reports.includes(page) && (
+          <ReportView key={page} id={page} field={info.reports.includes('replenish')} />
+        )}
+        {isReport(page) && analytics && (
           <>
             <div className="toolbar">
               <span className="date">
@@ -326,7 +386,8 @@ export default function Workspace({ initial }: { initial?: Page }) {
             )}
           </>
         )}
-        {page === 'q' && <Notebook go={go} home={home} />}
+        {page === 'q' && <Q tab={tab} onTab={changeTab} />}
+        {page === 'notebook' && <Notebook go={go} home={home} />}
         {(page === 'mcp' || page === 'access') && <Access info={info} tools={page === 'mcp'} go={go} />}
       </main>
       {assistant && showAside && (

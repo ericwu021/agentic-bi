@@ -1,27 +1,38 @@
 # <img src="src/app/icon.svg" width="35" alt=""> Agentic BI Framework
 
-**[Try the interactive demo ↗](https://ericwu021.github.io/agentic-bi/)**  ·  [Run locally](#run-locally)  ·  [Connect your data](docs/data.md)  ·  [Architecture](docs/architecture.md)  ·  [Contribute](CONTRIBUTING.md)
+**[Open the interactive demo ↗](https://ericwu021.github.io/agentic-bi/)** · [Run locally](#run-locally) · [Connect your data](docs/data.md) · [Architecture](docs/architecture.md) · [Contribute](CONTRIBUTING.md)
 
-One set of metrics for dashboards, AI agents, and MCP clients.
+Agentic BI is an open-source TypeScript framework for building analytics that teams can act on. An analyst can trace a number to its source, a field rep can commit to a plan, and a project team can keep the reasoning behind a decision.
 
-Ask **“What drove the change in revenue?”** Open the evidence, inspect the dates and filters, then expand the category that contributed most. The chart, the answer and the external tool all use the same calculation.
+**Try a weekend delivery pilot.** Search demand for camping lights is rising. Should the team spend more on that keyword if stores might run out?
 
-[![Agentic BI showing a revenue comparison, a category breakdown and the two tool results behind an answer](docs/assets/overview.png)](https://ericwu021.github.io/agentic-bi/)
+| Workspace | Try it in your browser |
+| --- | --- |
+| **Replenishment** | [Enter an execution plan](https://ericwu021.github.io/agentic-bi/?view=replenish&tab=plans&entry=1) for two stores. Set listing and stockout targets, record actions and review progress. |
+| **O2O** | Compare [keyword trends](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=keywords&month=2026-06) with [investment and cost ratios](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=investment&month=2026-06). Inspect a proposal in [smart work orders](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=orders) and record a decision. |
+| **Q** | [Open a cross-functional project](https://ericwu021.github.io/agentic-bi/?view=q&project=availability&item=stock). Reply to the team, pin an output, vote on a version and [find the decision](https://ericwu021.github.io/agentic-bi/?view=q&tab=knowledge). |
 
-I built Agentic BI to make a recurring question easier to answer in a team meeting — *where did that number come from?* Each finding travels with its inputs, comparison window and tool results. The notebook keeps that evidence together with the discussion.
+The demo runs in your browser with fictional data. No sign-in, API key or database is required. Changes stay in your browser. Use fictional entries only.
 
-[**Eric Wu**](https://github.com/ericwu021) · Creator and maintainer
+[![O2O search terms with daily sparklines for popularity, investment and attributed cost ratio](docs/assets/keywords.png)](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=keywords&month=2026-06)
 
-## Check one answer
+## Follow a decision
 
-The demo runs in your browser with synthetic data. It needs no account, API key or database.
+**1. Check the economics.** In [O2O](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=keywords&month=2026-06), open the trend for **camping light**. In June, $1,068.69 in search spend corresponded to $3,588.61 in 24-hour attributed sales, a 29.8% cost ratio. The blended ratio for all O2O investment was 12.78%. The two ratios use different denominators. Select **Review in work orders** to see what the team could test.
 
-1. Open [Overview](https://ericwu021.github.io/agentic-bi/?view=business) and select **28D**. On a narrow screen, tap **Ask**.
-2. Expand **2 tool results → Revenue drivers**. Revenue rose from **$813,959.72** to **$967,947.42**, an increase of **$153,987.70**.
-3. Expand **Packs** in the breakdown. Its increase of **$127,139.02** accounts for **82.6%** of the net change. This is an arithmetic contribution. Establishing why customers bought more takes further evidence.
-4. Change the region or time window. The chart and the example analysis both update. Save a result to **Notebook**, add a comment and export the evidence as Markdown.
+**2. Check supply.** [Open a plan](https://ericwu021.github.io/agentic-bi/?view=replenish&tab=plans&entry=1), choose **Maya Brooks** and select **Suggest targets & actions**. Edit the proposed targets and strategies, then save. The plan preserves the stores and metrics at entry so the rep can compare them with later results.
 
-The public demo uses deterministic tools. The local application adds DuckDB, SQLite, a configurable model and a Model Context Protocol (MCP) server.
+[![Execution plan entry with representative, scope, listing and stockout targets, strategies and a seven-day review date](docs/assets/replenishment.png)](https://ericwu021.github.io/agentic-bi/?view=replenish&tab=plans&entry=1)
+
+**3. Decide who acts.** In [Smart work orders](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=orders), the channel team reviews bids and campaign spend. The field team reviews stock and coverage. Accept an action or explain a decline. Open a **Review due** order to compare the forecast with the outcome and record a lesson.
+
+[![Shared work order board with campaign and store supply queues, work in progress, reviews and declines](docs/assets/work-orders.png)](https://ericwu021.github.io/agentic-bi/?view=delivery&tab=orders)
+
+**4. Keep the agreement.** In [Q](https://ericwu021.github.io/agentic-bi/?view=q&project=availability&item=stock), Growth, Field sales, Supply and Finance share a project. Move work between stages, discuss a blocker and pin a team message as a versioned output. Search **Knowledge** for `Thursday` to find the original discussion, attachment and operating rule.
+
+[![Q project showing stages, work items, accountable teammates, the current output and a threaded discussion](docs/assets/q-project.png)](https://ericwu021.github.io/agentic-bi/?view=q&project=availability&item=stock)
+
+[Walk through the workflows, formulas and decision rules →](docs/workflows.md)
 
 ## Run locally
 
@@ -34,7 +45,7 @@ npm ci
 npm run dev
 ```
 
-Open [127.0.0.1:3000](http://127.0.0.1:3000). To inspect the same numbers in a terminal, run these commands in the repository.
+Open [127.0.0.1:3000](http://127.0.0.1:3000). To try your own data, start with the [four-file operational example](docs/data.md#run-the-operational-example). To check an answer in a terminal, run the following commands with the built-in data.
 
 ```sh
 npm run data:check
@@ -42,37 +53,30 @@ npm run ask -- business "What drove the change in revenue?"
 npm run ask -- replenish "Which locations should we restock first?"
 ```
 
-## Explore the framework
+## Check an answer
 
-| Start with | What you can change |
+Open [Overview](https://ericwu021.github.io/agentic-bi/?view=business) and select **28D**. Expand **2 tool results → Revenue drivers**. Revenue increased from **$813,959.72** to **$967,947.42**. Packs contributed **$127,139.02** of the **$153,987.70** increase. That explains 82.6% of the arithmetic change. Establishing why customers bought more takes further evidence.
+
+[![Overview with comparison dates, revenue breakdown, agent analysis and the tool results behind it](docs/assets/overview.png)](https://ericwu021.github.io/agentic-bi/?view=business)
+
+Save the answer to [Notebook](https://ericwu021.github.io/agentic-bi/?view=notebook). In Q, open **Core output → From Notebook** to include the finding, its scope and tool evidence in a project.
+
+The other reports have their own drill paths. Explore [store productivity](https://ericwu021.github.io/agentic-bi/?view=stores), [product movement](https://ericwu021.github.io/agentic-bi/?view=trace), [channel economics](https://ericwu021.github.io/agentic-bi/?view=omni) and [customer feedback](https://ericwu021.github.io/agentic-bi/?view=social).
+
+## Build on the framework
+
+| Layer | Where to start |
 | --- | --- |
-| [Report catalog](src/lib/catalog.ts) | Names, metrics, default questions, drill paths and required fields |
-| [Metric calculations](src/lib/data/source.ts) | Ratios, units, denominator rules and how totals are evaluated |
-| [Data adapters](docs/data.md) | Read a local CSV or implement a new source |
-| [Agent loop](src/lib/agent/adHocAgentRun.ts) | Tool budgets, evidence capture and optional model interpretation |
-| [Tool registry](src/lib/tools/registry.ts) | Give in-app agents and [MCP clients](docs/mcp.md) access to the same functions |
-| [Notebook](src/lib/knowledge/notebook.ts) | Save findings, review evidence and discuss next steps |
+| Reports and calculations | [Report catalog](src/lib/catalog.ts), [metric evaluation](src/lib/data/source.ts) and [specialized views](src/lib/operations/reportViews.ts) |
+| Data | [CSV contract](docs/data.md), [DuckDB snapshot](src/lib/data/duckSnapshotStore.ts) and [operational inputs](src/lib/operations/adapters.ts) |
+| Agents and tools | [Agent loop](src/lib/agent/adHocAgentRun.ts), [optional model](docs/models.md) and [MCP guide](docs/mcp.md) |
+| Workflows | [Execution plans](src/lib/operations/field.ts), [work orders](src/lib/operations/orders.ts) and [Q projects](src/lib/operations/q.ts) |
+| State and access | [Command validation](src/lib/operations/engine.ts), [SQLite persistence](src/lib/operations/repository.ts) and [security policy](SECURITY.md) |
 
-Seven reports illustrate the same framework. Each link opens a working example.
-
-| Report | Question to try |
-| --- | --- |
-| [Overview](https://ericwu021.github.io/agentic-bi/?view=business) | Which region gained the most revenue? |
-| [Instant delivery](https://ericwu021.github.io/agentic-bi/?view=delivery) | Which category has the highest cost ratio? |
-| [Store potential](https://ericwu021.github.io/agentic-bi/?view=stores) | Which location has the most open capacity? |
-| [Product flow](https://ericwu021.github.io/agentic-bi/?view=trace) | Where is the trace rate lowest by region? |
-| [Market insights](https://ericwu021.github.io/agentic-bi/?view=omni) | Which channel leads in market share? |
-| [Replenishment](https://ericwu021.github.io/agentic-bi/?view=replenish) | Which locations should we restock first? |
-| [Social listening](https://ericwu021.github.io/agentic-bi/?view=social) | Which product has the most negative mentions? |
-
-## Use it with your team
-
-Start with the [small CSV example](examples/orders.csv). Follow the [data contract](docs/data.md) to map one decision to a report. Read [how to add a metric](docs/architecture.md#add-a-metric), [connect a model](docs/models.md) or [call tools over MCP](docs/mcp.md).
-
-The supplied server is a loopback-only, single-workspace reference application. Review [security and deployment boundaries](SECURITY.md) before connecting sensitive data or serving other users.
+The local Next.js application exposes up to 23 read-only analytics tools via the Model Context Protocol (MCP). Workflow suggestions use local rules. Decisions stay in the workspace. No bid, purchase or shipment is sent to an external service. The member selector simulates teammates in one trusted workspace. A shared deployment needs authentication and access controls.
 
 ## Build with me
 
-I welcome small, reproducible examples of questions that a dashboard or an agent gets wrong. Share the expected calculation with invented data, [open an issue](https://github.com/ericwu021/agentic-bi/issues/new/choose), or [send a pull request](CONTRIBUTING.md). The [test suite](tests) compares the browser and DuckDB paths and exercises report permissions, tool calls and the full user journey.
+I built Agentic BI to keep the evidence, the decision and the outcome together. If your team handles a decision differently, [start a discussion](https://github.com/ericwu021/agentic-bi/discussions) with a fictional example. Bug reports with a small input and an expected result are especially useful. [Open an issue](https://github.com/ericwu021/agentic-bi/issues/new/choose) or [send a pull request](CONTRIBUTING.md).
 
-[Apache License 2.0](LICENSE) · [Notices](NOTICE)
+[**Eric Wu**](https://github.com/ericwu021) · Creator and maintainer · [Apache License 2.0](LICENSE) · [Notices](NOTICE)

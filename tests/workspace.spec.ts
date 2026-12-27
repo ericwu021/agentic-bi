@@ -77,7 +77,7 @@ test('drill, change period, verify a URL reload and return to a prior selection'
   await page.getByRole('slider').press('Home');
   await expect(page.getByRole('slider')).toHaveAttribute('aria-valuenow', '1');
   await page.getByRole('link', { name: 'Social listening' }).click();
-  await expect(page.locator('.kpis')).toContainText('Positive share');
+  await expect(page.getByRole('table', { name: 'Brand scorecard' })).toBeVisible();
   await page.goBack();
   await expect(page.locator('.kpi strong').first()).toHaveText(before);
 });
@@ -104,6 +104,7 @@ test('each report runs a working example with drillable evidence', async ({ page
     const report = reports[id];
     await page.getByRole('link', { name: report.name, exact: true }).click();
     await expect(page.getByRole('heading', { name: report.name, exact: true })).toBeVisible();
+    if (id !== 'business') await button(page, 'Analysis').click();
     await expect(page.locator('.question')).toHaveText(report.question);
     await expect(page.locator('.answer .result')).toHaveCount(2);
     await expect(page.locator('.kpi')).toHaveCount(4);
@@ -119,6 +120,7 @@ test('mobile navigation, report selection, input and dismissal fit the screen', 
   await ready(page);
   await button(page, 'Open navigation').click();
   await page.getByRole('link', { name: 'Replenishment', exact: true }).click();
+  await button(page, 'Analysis').click();
   await expect(page.locator('.kpis')).toContainText('Availability');
   await button(page, 'Ask').click();
   await expect(page.locator('.answer')).toContainText('priority score');

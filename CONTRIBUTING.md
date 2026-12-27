@@ -7,6 +7,7 @@ Start with a decision someone needs to make. Show a small input, the question, t
 - **Analytics** — Add a test in [analytics.test.ts](tests/analytics.test.ts) for a metric that can be misunderstood. Try a missing prior period or a denominator of zero.
 - **Data engineering** — Implement the [source interface](src/lib/data/source.ts) against a synthetic table. Run the [parity checks](tests/parity.test.ts) against the same rows.
 - **Agent behavior** — Add a question to [agent.test.ts](tests/agent.test.ts) that should trigger clarification, a bounded tool call or an explicit refusal to use an unavailable report.
+- **Workflows** — Use a fictional case to [test a state change](tests/operations.test.ts). Check data scope, the actor, what gets saved and how the user recovers from a conflict. Try the [browser journey](tests/operations-ui.spec.ts) and [Q project tests](tests/q-workflows.spec.ts).
 - **Product design** — Reproduce an interaction with the keyboard and a narrow viewport. Add a [browser test](tests/workspace.spec.ts) that demonstrates recovery.
 
 For a new connector or a change to the data contract, [open a proposal](https://github.com/ericwu021/agentic-bi/issues/new/choose) before writing a large patch. Small fixes can go straight to a pull request.

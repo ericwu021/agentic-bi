@@ -1,7 +1,7 @@
 {
   "name": "agentic-bi",
-  "version": "0.1.0",
-  "description": "Agentic BI Framework. One set of metrics for dashboards, AI agents, and MCP clients.",
+  "version": "0.2.0",
+  "description": "Agentic BI Framework for analytical tools, replenishment plans, O2O work orders and cross-functional Q projects.",
   "license": "Apache-2.0",
   "private": true,
   "repository": "github:ericwu021/agentic-bi",

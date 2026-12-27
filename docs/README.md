@@ -3,6 +3,8 @@
 | Goal | Start here |
 | --- | --- |
 | Try a report | [Interactive demo](https://ericwu021.github.io/agentic-bi/) |
+| Plan replenishment, review O2O investment and run a Q project | [Workflows and examples](workflows.md) |
+| Load a store roster, inventory and search terms | [Operational CSV example](data.md#run-the-operational-example) |
 | Check a calculation | [Trace a question](architecture.md#trace-a-question) |
 | Add your first source | [Data contract and CSV example](data.md) |
 | Extend the framework | [Add a metric](architecture.md#add-a-metric) |

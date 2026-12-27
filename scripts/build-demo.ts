@@ -41,7 +41,7 @@ async function main() {
     ],
   });
   const forbidden = Object.keys(buildResult.metafile.inputs).filter((p) =>
-    /duckSnapshotStore|data\/load\.ts|notebook\.ts|adHocAgentRun\.ts|agent\/provider\.ts|components\/api\.ts|\/\.env/.test(
+    /duckSnapshotStore|operations\/(?:repository|adapters)\.ts|data\/load\.ts|notebook\.ts|adHocAgentRun\.ts|agent\/provider\.ts|components\/api\.ts|\/\.env/.test(
       p,
     ),
   );

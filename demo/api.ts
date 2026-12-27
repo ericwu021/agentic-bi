@@ -1,3 +1,5 @@
+import { detailReport, reportView } from '../src/lib/operations/reportViews';
+import { operate } from './operations';
 import { type Workspace } from '../src/lib/catalog';
 import { type Analysis, type AskInput } from '../src/lib/agent/adHocAgentRun';
 import { type Note } from '../src/lib/knowledge/notebook';
@@ -24,7 +26,8 @@ const info: Workspace = {
   httpEnabled: false,
   model: false,
 };
-const data = memorySource(SAMPLE_INFO, sample());
+const rows = sample();
+const data = memorySource(SAMPLE_INFO, rows);
 const pending = new Map<string, Analysis>();
 const storageKey = 'agentic-bi.demo.notes.' + version;
 
@@ -33,6 +36,22 @@ export function explain(e: unknown) {
 }
 export async function request<T>(url: string, _body?: unknown, signal?: AbortSignal): Promise<T> {
   signal?.throwIfAborted();
+  if (url.startsWith('/api/views?'))
+    return reportView(detailReport(new URL(url, location.origin)), {
+      version,
+      reports: available,
+      asOf,
+      rows,
+      sample: true,
+    }) as T;
+  if (url.startsWith('/api/operations?') || (url.startsWith('/api/demo-reset?') && _body === 'restore'))
+    return (await operate(new URL(url, location.origin), _body, {
+      version,
+      reports: available,
+      asOf,
+      rows,
+      sample: true,
+    })) as T;
   if (url === '/api/workspace') return info as T;
   if (!url.startsWith('/api/board?')) throw new Error('Unavailable in this demo.');
   const scope = readScope(new URL(url, location.origin));

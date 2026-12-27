@@ -8,7 +8,7 @@ import { buildMcpBridge, evidenceText } from './adHocMcpBridge';
 
 /** One permission-filtered registry powers both MCP transports and in-app tools. */
 export function createMcpServer(s: OpenSnapshot) {
-  const server = new McpServer({ name: 'agentic-bi', version: '0.1.0' });
+  const server = new McpServer({ name: 'agentic-bi', version: '0.2.0' });
   const allowed = policy(s, 'mcp');
   const tools = createRegistry(s, allowed);
   const bridge = buildMcpBridge(tools);

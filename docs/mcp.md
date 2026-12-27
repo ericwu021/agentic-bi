@@ -33,7 +33,7 @@ In the bundled data, `current.revenue` is `967947.42`. Next, call `rank_business
 {"days":28,"filters":{},"metric":"revenue","by":"category","sort":"change","limit":3}
 ```
 
-The first segment is Packs. Call `explain_growth` with the original scope to see the price and volume decomposition. Every enabled report exposes comparison, daily trend and segment ranking tools plus a review prompt. Overview and Replenishment each add one specialist tool. With all seven enabled there are 23 tools and seven prompts.
+The first segment is Packs. Call `explain_growth` with the original scope to see the price and volume decomposition. Every enabled report exposes comparison, daily trend and segment ranking tools plus a review prompt. Overview and Replenishment each add one specialist tool. With all seven enabled there are 23 tools and seven prompts. These tools operate on report observations. The MCP server cannot read project discussions, inspect attachments, vote, create execution plans or change work orders.
 
 ## Limit access
 

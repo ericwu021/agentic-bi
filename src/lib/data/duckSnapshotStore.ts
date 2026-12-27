@@ -6,6 +6,7 @@ import { load, type DataInfo } from './load';
 import { type Fact } from './sample';
 
 export interface OpenSnapshot extends Source {
+  facts: Fact[];
   instance: DuckDBInstance;
   connections: DuckDBConnection[];
   next: number;
@@ -49,6 +50,7 @@ export async function openSnapshot(input: DataInfo & { rows: Fact[] }): Promise<
     connections.push(await instance.connect());
     const opened: OpenSnapshot = {
       ...info,
+      facts: rows,
       instance,
       connections,
       next: 0,
@@ -113,18 +115,18 @@ export async function querySnapshot(
   });
 }
 // Version this process-wide slot when the adapter interface changes during hot reload.
-const state = globalThis as typeof globalThis & { agenticSnapshotV3?: Promise<OpenSnapshot> };
+const state = globalThis as typeof globalThis & { agenticSnapshotV4?: Promise<OpenSnapshot> };
 export async function snapshot() {
-  return (state.agenticSnapshotV3 ??= load()
+  return (state.agenticSnapshotV4 ??= load()
     .then(openSnapshot)
     .catch((e) => {
-      delete state.agenticSnapshotV3;
+      delete state.agenticSnapshotV4;
       throw e;
     }));
 }
 export async function closeSnapshot() {
-  const s = state.agenticSnapshotV3;
-  delete state.agenticSnapshotV3;
+  const s = state.agenticSnapshotV4;
+  delete state.agenticSnapshotV4;
   if (s) retire(await s);
 }
 

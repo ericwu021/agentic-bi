@@ -3,6 +3,7 @@ import {
   Activity,
   ArrowUpRight,
   BookOpen,
+  Workflow,
   ChartPie,
   Layers,
   MessagesSquare,
@@ -27,7 +28,8 @@ const icons: Record<ReportId, LucideIcon> = {
   social: MessagesSquare,
 };
 const resources = [
-  ['q', 'Notebook', BookOpen],
+  ['q', 'Q', Workflow],
+  ['notebook', 'Notebook', BookOpen],
   ['mcp', 'MCP tools', Plug],
   ['access', 'Data & access', ShieldCheck],
 ] as const;
@@ -67,8 +69,27 @@ export function Sidebar({
           go(key);
         }}
       >
-        <Icon size={18} />
+        {key === 'q' ? (
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="q-icon" x1="0" y1="1" x2="1" y2="0">
+                <stop stopColor="#06614d" />
+                <stop offset="1" stopColor="#17ae82" />
+              </linearGradient>
+            </defs>
+            <rect width="24" height="24" rx="7" fill="url(#q-icon)" />
+            <path
+              d="M16.4 5.8v13.4m-.25-9.1a4.8 4.8 0 1 0-9.6 0 4.8 4.8 0 0 0 9.6 0Z"
+              stroke="#fff"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+            />
+          </svg>
+        ) : (
+          <Icon size={18} />
+        )}
         {name}
+        {key === 'q' && <span className="nav-subtitle">Projects</span>}
       </a>
     );
   }
