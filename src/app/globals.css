@@ -244,12 +244,8 @@ summary {
   overflow-y: auto;
 }
 .brand {
-  font-size: 20px;
-  font-weight: 710;
-  letter-spacing: -0.9px;
-  gap: 9px;
+  gap: 7px;
   padding: 26px 9px 10px;
-  line-height: 1.1;
 }
 .brand .mobile {
   margin-left: auto;
@@ -1746,9 +1742,6 @@ footer button:hover {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 15px;
-    letter-spacing: -0.6px;
-    font-weight: 660;
     margin-bottom: 16px;
     padding-bottom: 14px;
     border-bottom: 1px solid var(--line);
@@ -1756,6 +1749,10 @@ footer button:hover {
   .mobile-brand .brand-mark {
     width: 22px;
     height: 22px;
+  }
+  .mobile-brand .brand-wordmark {
+    width: 72px;
+    height: 18px;
   }
   .mobile-brand span {
     font-size: 11px;

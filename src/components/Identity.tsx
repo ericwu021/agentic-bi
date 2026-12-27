@@ -31,8 +31,13 @@ const icons: Record<Page, LucideIcon> = {
   mcp: Plug,
   access: ShieldCheck,
 };
-export function Mark() {
-  return <img className="brand-mark" src="./icon.svg" alt="" width={30} height={30} />;
+export function Brand() {
+  return (
+    <>
+      <img className="brand-mark" src="./icon.svg" alt="" width={30} height={30} />
+      <img className="brand-wordmark" src="./wordmark.svg" alt="Agentic BI" width={96} height={24} />
+    </>
+  );
 }
 export function Sidebar({
   info,
@@ -70,8 +75,7 @@ export function Sidebar({
       {open && <button aria-label="Dismiss navigation" className="veil" onClick={close} />}
       <aside className={'sidebar' + (open ? ' open' : '')} aria-label="Main navigation">
         <div className="brand">
-          <Mark />
-          Agentic BI
+          <Brand />
           <button className="icon mobile" onClick={close} aria-label="Close navigation">
             <X />
           </button>

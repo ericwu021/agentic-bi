@@ -47,6 +47,7 @@ async function main() {
   );
   if (forbidden.length) throw new Error('Unexpected server module in the demo.');
   await copyFile('src/app/icon.svg', outdir + '/icon.svg');
+  await copyFile('public/wordmark.svg', outdir + '/wordmark.svg');
   await copyFile('LICENSE', outdir + '/LICENSE.txt');
   await copyFile('NOTICE', outdir + '/NOTICE.txt');
   const packages = [

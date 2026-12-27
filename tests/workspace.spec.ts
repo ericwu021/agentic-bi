@@ -15,7 +15,7 @@ test('the browser tab and both navigation layouts share a local icon', async ({ 
   await expect(icon).toHaveAttribute('href', /icon\.svg/);
   const path = await icon.evaluate((el: HTMLLinkElement) => new URL(el.href).pathname);
   async function checkMark(area: string, size: number) {
-    const mark = page.locator(area + ' img');
+    const mark = page.locator(area + ' .brand-mark');
     await expect(mark).toBeVisible();
     await expect(mark).toHaveAttribute('alt', '');
     await expect(mark).toHaveCSS('width', size + 'px');
@@ -26,6 +26,11 @@ test('the browser tab and both navigation layouts share a local icon', async ({ 
     });
     expect(new URL(src).origin).toBe(new URL(page.url()).origin);
     expect(new URL(src).pathname).toBe(path);
+
+    const wordmark = page.locator(area).getByRole('img', { name: 'Agentic BI', exact: true });
+    await expect(wordmark).toBeVisible();
+    await expect(wordmark).toHaveCSS('width', size === 30 ? '96px' : '72px');
+    await wordmark.evaluate((image: HTMLImageElement) => image.decode());
   }
 
   await checkMark('.sidebar .brand', 30);

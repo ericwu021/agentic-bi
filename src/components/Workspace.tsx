@@ -20,7 +20,7 @@ import {
 } from '@/lib/catalog';
 import { scopeParams } from '@/lib/scope';
 import { request, explain } from './api';
-import { Mark, Sidebar } from './Identity';
+import { Brand, Sidebar } from './Identity';
 import { Kpis, Trend } from './Trend';
 import Breakdown from './Breakdown';
 import Assistant from './Analysis';
@@ -214,8 +214,8 @@ export default function Workspace({ initial }: { initial?: Page }) {
       >
         {preview && (
           <div className="mobile-brand">
-            <Mark />
-            Agentic BI<span>Sample data</span>
+            <Brand />
+            <span>Sample data</span>
             <a href="https://github.com/ericwu021/agentic-bi" target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
