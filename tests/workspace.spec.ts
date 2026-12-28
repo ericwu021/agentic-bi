@@ -40,6 +40,41 @@ test('the browser tab and both navigation layouts share a local icon', async ({ 
   await checkMark('.sidebar.open .brand', 30);
 });
 
+test('the demo credits its author separately from the project repository', async ({ page }) => {
+  await ready(page);
+  const profile = 'https://github.com/ericwu021';
+  if (!demo) {
+    await expect(page.locator('a[href="' + profile + '"]')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute(
+      'href',
+      profile + '/agentic-bi',
+    );
+    return;
+  }
+
+  async function checkLinks(area: string) {
+    const container = page.locator(area);
+    const author = container.getByRole('link', { name: 'Eric Wu on GitHub' });
+    const repo = container.getByRole('link', { name: 'GitHub repository' });
+    await expect(author).toHaveText('Eric Wu');
+    await expect(author).toHaveAttribute('href', profile);
+    await expect(repo).toHaveAttribute('href', profile + '/agentic-bi');
+    for (const link of [author, repo]) {
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+    }
+  }
+
+  await checkLinks('.sidebar');
+  await page.setViewportSize({ width: 320, height: 640 });
+  await checkLinks('.mobile-brand');
+  await expect(page.getByText('Sample data', { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await button(page, 'Open navigation').click();
+  await checkLinks('.sidebar.open');
+});
+
 test('follow a result from the overview to tool evidence, history and a portable note', async ({
   page,
 }) => {

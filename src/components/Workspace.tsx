@@ -20,7 +20,7 @@ import {
 } from '@/lib/catalog';
 import { scopeParams } from '@/lib/scope';
 import { request, explain } from './api';
-import { Brand, Sidebar } from './Identity';
+import { Brand, Sidebar, repository } from './Identity';
 import { Kpis, Trend } from './Trend';
 import Breakdown from './Breakdown';
 import Assistant from './Analysis';
@@ -216,8 +216,8 @@ export default function Workspace({ initial }: { initial?: Page }) {
           <div className="mobile-brand">
             <Brand />
             <span>Sample data</span>
-            <a href="https://github.com/ericwu021/agentic-bi" target="_blank" rel="noopener noreferrer">
-              GitHub ↗
+            <a href={repository} target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+              GitHub repo ↗
             </a>
           </div>
         )}
@@ -227,12 +227,7 @@ export default function Workspace({ initial }: { initial?: Page }) {
           </button>
           <h1>{pageName(page)}</h1>
           {preview && (
-            <a
-              className="demo-badge"
-              href="https://github.com/ericwu021/agentic-bi"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="demo-badge" href={repository} target="_blank" rel="noopener noreferrer">
               Interactive demo
             </a>
           )}

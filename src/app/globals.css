@@ -247,6 +247,37 @@ summary {
   gap: 7px;
   padding: 26px 9px 10px;
 }
+.brand-name {
+  display: grid;
+}
+:where(.brand:has(.brand-credit), .mobile-brand) .brand-mark {
+  align-self: flex-start;
+}
+.brand:has(.brand-credit) {
+  padding-block: 18px 0;
+}
+.brand-credit {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.brand-credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 24px;
+  border-radius: 4px;
+  font-weight: 550;
+  color: var(--blue-dark);
+}
+.brand-credit a:hover,
+.brand-credit a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .brand .mobile {
   margin-left: auto;
 }
@@ -267,7 +298,7 @@ summary {
 .sidebar .kicker {
   padding: 0 12px 7px;
 }
-.sidebar a {
+.sidebar :where(nav, .nav-end) a {
   padding: 11px 12px;
   border-radius: 9px;
   font-size: 13.5px;
@@ -276,10 +307,10 @@ summary {
   font-weight: 495;
   color: #475673;
 }
-.sidebar a svg {
+.sidebar :where(nav, .nav-end) a svg {
   color: #6b7992;
 }
-.sidebar a:hover {
+.sidebar :where(nav, .nav-end) a:hover {
   background: #f4f6fb;
 }
 .sidebar a[aria-current] {
@@ -1318,7 +1349,7 @@ input::placeholder {
     padding-left: 9px;
     padding-right: 9px;
   }
-  .sidebar a {
+  .sidebar :where(nav, .nav-end) a {
     padding: 10px;
     font-size: 13px;
     gap: 9px;
@@ -1355,6 +1386,9 @@ input::placeholder {
   }
   .brand {
     padding-top: 20px;
+  }
+  .brand:has(.brand-credit) + nav {
+    margin-top: 16px;
   }
   .assistant-top {
     height: 65px;
@@ -1471,6 +1505,9 @@ input::placeholder {
   }
   .main {
     padding-top: 17px;
+  }
+  .main:has(.mobile-brand) {
+    padding-top: 12px;
   }
   .work-title {
     gap: 7px;
@@ -1742,8 +1779,8 @@ footer button:hover {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 16px;
-    padding-bottom: 14px;
+    margin-bottom: 14px;
+    padding-bottom: 5px;
     border-bottom: 1px solid var(--line);
   }
   .mobile-brand .brand-mark {
@@ -1754,15 +1791,24 @@ footer button:hover {
     width: 72px;
     height: 18px;
   }
-  .mobile-brand span {
+  .mobile-brand .brand-credit {
+    font-size: 11.5px;
+  }
+  .mobile-brand > span {
+    align-self: flex-start;
+    line-height: 18px;
     font-size: 11px;
     letter-spacing: 0;
     color: var(--muted);
     margin-left: 4px;
     font-weight: 450;
   }
-  .mobile-brand a {
+  .mobile-brand > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
     margin-left: auto;
+    white-space: nowrap;
     font-size: 12px;
     color: var(--blue);
     letter-spacing: 0;

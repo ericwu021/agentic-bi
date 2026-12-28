@@ -18,6 +18,9 @@ import {
 } from 'lucide-react';
 import { pageName, workspacePages, type Page, type Workspace as Info } from '@/lib/catalog';
 
+const profile = 'https://github.com/ericwu021';
+export const repository = profile + '/agentic-bi';
+
 const icons: Record<Page, LucideIcon> = {
   business: ChartPie,
   delivery: Truck,
@@ -35,7 +38,24 @@ export function Brand() {
   return (
     <>
       <img className="brand-mark" src="./icon.svg" alt="" width={30} height={30} />
-      <img className="brand-wordmark" src="./wordmark.svg" alt="Agentic BI" width={96} height={24} />
+      <div className="brand-name">
+        <img className="brand-wordmark" src="./wordmark.svg" alt="Agentic BI" width={96} height={24} />
+        {preview && (
+          <div className="brand-credit">
+            by
+            <a
+              href={profile}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Eric Wu on GitHub"
+              title="Eric Wu on GitHub (@ericwu021)"
+            >
+              Eric Wu
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          </div>
+        )}
+      </div>
     </>
   );
 }
@@ -89,10 +109,10 @@ export function Sidebar({
           {workspacePages.map(link)}
         </nav>
         <div className="nav-end">
-          <a href="https://github.com/ericwu021/agentic-bi" target="_blank" rel="noopener noreferrer">
+          <a href={repository} target="_blank" rel="noopener noreferrer">
             <Layers size={17} />
-            GitHub
-            <ArrowUpRight size={15} />
+            {preview ? 'GitHub repository' : 'GitHub'}
+            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
           <button className="source" onClick={() => go('access')}>
             <span className="status" />
